@@ -12,5 +12,9 @@ public enum StatusCaixa {
 	StatusCaixa(String descricao) {
 		this.descricao = descricao;
 	}
+	
+	public String getStatusCaixa() {
+		return this.descricao;
+	}
 
 }

@@ -2,14 +2,14 @@ package br.com.atelya.model;
 
 public class PecaImagem {
 	
-	private Long id;
+	private Integer id;
 	private Peca peca;
 	private String url;
 	private String tipoImagem;
 	
 	public PecaImagem() {}
 	
-	public PecaImagem(Long id, Peca peca, String url, String tipoImagem) {
+	public PecaImagem(Integer id, Peca peca, String url, String tipoImagem) {
 		this.id = id;
 		this.peca = peca;
 		this.url = url;
@@ -22,11 +22,11 @@ public class PecaImagem {
 		this.tipoImagem = tipoImagem;
 	}
 
-	public Long getId() {
+	public Integer getId() {
 		return id;
 	}
 
-	public void setId(Long id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 

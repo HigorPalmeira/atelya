@@ -2,7 +2,7 @@ package br.com.atelya.model;
 
 public class Usuario {
 	
-	private Long id;
+	private Integer id;
 	private String nome;
 	private String email;
 	private String senha;
@@ -10,7 +10,7 @@ public class Usuario {
 	
 	public Usuario() {}
 	
-	public Usuario(Long id, String nome, String email, String senha, String papel) {
+	public Usuario(Integer id, String nome, String email, String senha, String papel) {
 		this.id = id;
 		this.nome = nome;
 		this.email = email;
@@ -25,11 +25,11 @@ public class Usuario {
 		this.papel = papel;
 	}
 
-	public Long getId() {
+	public Integer getId() {
 		return id;
 	}
 
-	public void setId(Long id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 

@@ -5,14 +5,14 @@ import java.sql.Date;
 
 public class Compra {
 	
-	private Long id;
+	private Integer id;
 	private Usuario usuario;
 	private Date data;
 	private BigDecimal valor;
 	
 	public Compra() {}
 	
-	public Compra(Long id, Usuario usuario, Date data, BigDecimal valor) {
+	public Compra(Integer id, Usuario usuario, Date data, BigDecimal valor) {
 		this.id = id;
 		this.usuario = usuario;
 		this.data = data;
@@ -30,11 +30,11 @@ public class Compra {
 		this.valor = valor;
 	}
 
-	public Long getId() {
+	public Integer getId() {
 		return id;
 	}
 
-	public void setId(Long id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 

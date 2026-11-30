@@ -13,5 +13,9 @@ public enum StatusProducao {
 	StatusProducao(String descricao) {
 		this.descricao = descricao;
 	}
+	
+	public String getStatusProducao() {
+		return this.descricao;
+	}
 
 }

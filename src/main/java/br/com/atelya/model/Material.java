@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 
 public class Material {
 	
-	private Long id;
+	private Integer id;
 	private TipoMaterial tipoMaterial;
 	private Cor cor;
 	private String nome;
@@ -15,7 +15,7 @@ public class Material {
 	
 	public Material() {}
 	
-	public Material(Long id, TipoMaterial tipoMaterial, Cor cor, String nome, 
+	public Material(Integer id, TipoMaterial tipoMaterial, Cor cor, String nome, 
 			String descricao, Integer quantidade, String unidadeMedida, BigDecimal valor) {
 		this.id = id;
 		this.tipoMaterial = tipoMaterial;
@@ -38,11 +38,11 @@ public class Material {
 		this.valor = valor;
 	}
 
-	public Long getId() {
+	public Integer getId() {
 		return id;
 	}
 
-	public void setId(Long id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 

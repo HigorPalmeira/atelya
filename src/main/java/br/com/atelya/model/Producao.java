@@ -7,7 +7,7 @@ import br.com.atelya.model.enums.StatusProducao;
 
 public class Producao {
 	
-	private Long id;
+	private Integer id;
 	private Peca peca;
 	private Usuario usuario;
 	private Integer tempoGasto;
@@ -18,7 +18,7 @@ public class Producao {
 	
 	public Producao() {}
 	
-	public Producao(Long id, Peca peca, Usuario usuario, Integer tempoGasto, BigDecimal pesoFinal, 
+	public Producao(Integer id, Peca peca, Usuario usuario, Integer tempoGasto, BigDecimal pesoFinal, 
 			Date data, StatusProducao status, String tamanho) {
 		this.id = id;
 		this.peca = peca;
@@ -51,11 +51,11 @@ public class Producao {
 		this.tamanho = tamanho;
 	}
 
-	public Long getId() {
+	public Integer getId() {
 		return id;
 	}
 
-	public void setId(Long id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 

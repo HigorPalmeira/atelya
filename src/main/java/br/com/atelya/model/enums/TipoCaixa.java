@@ -10,5 +10,9 @@ public enum TipoCaixa {
 	TipoCaixa(String descricao) {
 		this.descricao = descricao;
 	}
+	
+	public String getTipoCaixa() {
+		return this.descricao;
+	}
 
 }

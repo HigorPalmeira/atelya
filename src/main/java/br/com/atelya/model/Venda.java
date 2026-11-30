@@ -7,7 +7,7 @@ import br.com.atelya.model.enums.StatusVenda;
 
 public class Venda {
 	
-	private Long id;
+	private Integer id;
 	private Cliente cliente;
 	private Usuario usuario;
 	private Date data;
@@ -16,7 +16,7 @@ public class Venda {
 	
 	public Venda() {}
 	
-	public Venda(Long id, Cliente cliente, Usuario usuario, Date data, BigDecimal valor, StatusVenda status) {
+	public Venda(Integer id, Cliente cliente, Usuario usuario, Date data, BigDecimal valor, StatusVenda status) {
 		this.id = id;
 		this.cliente = cliente;
 		this.usuario = usuario;
@@ -40,11 +40,11 @@ public class Venda {
 		this.status = status;
 	}
 
-	public Long getId() {
+	public Integer getId() {
 		return id;
 	}
 
-	public void setId(Long id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 

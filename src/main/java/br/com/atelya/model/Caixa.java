@@ -8,7 +8,7 @@ import br.com.atelya.model.enums.TipoCaixa;
 
 public class Caixa {
 	
-	private Long id;
+	private Integer id;
 	private CategoriaCaixa categoriaCaixa;
 	private Compra compra;
 	private Venda venda;
@@ -19,7 +19,7 @@ public class Caixa {
 	
 	public Caixa() {}
 	
-	public Caixa(Long id, CategoriaCaixa categoriaCaixa, Compra compra, Venda venda, 
+	public Caixa(Integer id, CategoriaCaixa categoriaCaixa, Compra compra, Venda venda, 
 			TipoCaixa tipo, StatusCaixa status, BigDecimal valor, Date data) {
 		this.id = id;
 		this.categoriaCaixa = categoriaCaixa;
@@ -59,11 +59,11 @@ public class Caixa {
 		this.data = data;
 	}
 
-	public Long getId() {
+	public Integer getId() {
 		return id;
 	}
 
-	public void setId(Long id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 

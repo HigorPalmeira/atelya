@@ -2,13 +2,13 @@ package br.com.atelya.model;
 
 public class Cliente {
 	
-	private Long id;
+	private Integer id;
 	private String nome;
 	private String telefone;
 	
 	public Cliente() {}
 	
-	public Cliente(Long id, String nome, String telefone) {
+	public Cliente(Integer id, String nome, String telefone) {
 		this.id = id;
 		this.nome = nome;
 		this.telefone = telefone;
@@ -19,11 +19,11 @@ public class Cliente {
 		this.telefone = telefone;
 	}
 
-	public Long getId() {
+	public Integer getId() {
 		return id;
 	}
 
-	public void setId(Long id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 

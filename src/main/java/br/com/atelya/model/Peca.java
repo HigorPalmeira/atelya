@@ -2,13 +2,13 @@ package br.com.atelya.model;
 
 public class Peca {
 	
-	private Long id;
+	private Integer id;
 	private String nome;
 	private String descricao;
 	
 	public Peca() {}
 	
-	public Peca(Long id, String nome, String descricao) {
+	public Peca(Integer id, String nome, String descricao) {
 		this.id = id;
 		this.nome = nome;
 		this.descricao = descricao;
@@ -19,11 +19,11 @@ public class Peca {
 		this.descricao = descricao;
 	}
 
-	public Long getId() {
+	public Integer getId() {
 		return id;
 	}
 
-	public void setId(Long id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 

@@ -2,13 +2,13 @@ package br.com.atelya.model;
 
 public class Cor {
 	
-	private Long id;
+	private Integer id;
 	private String nome;
 	private String descricao;
 	
 	public Cor() {}
 	
-	public Cor(Long id, String nome, String descricao) {
+	public Cor(Integer id, String nome, String descricao) {
 		this.id = id;
 		this.nome = nome;
 		this.descricao = descricao;
@@ -19,11 +19,11 @@ public class Cor {
 		this.descricao = descricao;
 	}
 
-	public Long getId() {
+	public Integer getId() {
 		return id;
 	}
 
-	public void setId(Long id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 
