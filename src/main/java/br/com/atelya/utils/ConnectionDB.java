@@ -6,7 +6,7 @@ import java.sql.SQLException;
 
 public class ConnectionDB {
 	
-	private static final String URL = "jdbc:mysql://localhost:3306/atelyadb?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC";
+	private static final String URL = "jdbc:mysql://localhost:3306/atelyadb?useUnicode=true&characterEncoding=UTF-8&allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC";
 	private static final String USER = "atelyadbuser";
 	private static final String PASSWORD = "atelyadbuser";
 	
