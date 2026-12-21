@@ -1,15 +1,15 @@
 package br.com.atelya.model;
 
 public class Usuario {
-	
+
 	private Integer id;
 	private String nome;
 	private String email;
 	private String senha;
 	private String papel;
-	
+
 	public Usuario() {}
-	
+
 	public Usuario(Integer id, String nome, String email, String senha, String papel) {
 		this.id = id;
 		this.nome = nome;
@@ -17,7 +17,7 @@ public class Usuario {
 		this.senha = senha;
 		this.papel = papel;
 	}
-	
+
 	public Usuario(String nome, String email, String senha, String papel) {
 		this.nome = nome;
 		this.email = email;

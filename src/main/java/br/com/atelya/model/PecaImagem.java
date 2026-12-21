@@ -1,21 +1,21 @@
 package br.com.atelya.model;
 
 public class PecaImagem {
-	
+
 	private Integer id;
 	private Peca peca;
 	private String url;
 	private String tipoImagem;
-	
+
 	public PecaImagem() {}
-	
+
 	public PecaImagem(Integer id, Peca peca, String url, String tipoImagem) {
 		this.id = id;
 		this.peca = peca;
 		this.url = url;
 		this.tipoImagem = tipoImagem;
 	}
-	
+
 	public PecaImagem(Peca peca, String url, String tipoImagem) {
 		this.peca = peca;
 		this.url = url;
