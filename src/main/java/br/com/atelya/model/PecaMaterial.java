@@ -1,13 +1,13 @@
 package br.com.atelya.model;
 
 public class PecaMaterial {
-	
+
 	private Producao producao;
 	private Material material;
 	private Integer quantidade;
-	
+
 	public PecaMaterial() {}
-	
+
 	public PecaMaterial(Producao producao, Material material, Integer quantidade) {
 		this.producao = producao;
 		this.material = material;
@@ -37,5 +37,5 @@ public class PecaMaterial {
 	public void setQuantidade(Integer quantidade) {
 		this.quantidade = quantidade;
 	}
-	
+
 }

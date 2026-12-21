@@ -7,7 +7,7 @@ import br.com.atelya.model.enums.StatusCaixa;
 import br.com.atelya.model.enums.TipoCaixa;
 
 public class Caixa {
-	
+
 	private Integer id;
 	private CategoriaCaixa categoriaCaixa;
 	private Compra compra;
@@ -16,10 +16,10 @@ public class Caixa {
 	private StatusCaixa status;
 	private BigDecimal valor;
 	private Date data;
-	
+
 	public Caixa() {}
-	
-	public Caixa(Integer id, CategoriaCaixa categoriaCaixa, Compra compra, Venda venda, 
+
+	public Caixa(Integer id, CategoriaCaixa categoriaCaixa, Compra compra, Venda venda,
 			TipoCaixa tipo, StatusCaixa status, BigDecimal valor, Date data) {
 		this.id = id;
 		this.categoriaCaixa = categoriaCaixa;
@@ -30,8 +30,8 @@ public class Caixa {
 		this.valor = valor;
 		this.data = data;
 	}
-	
-	public Caixa(CategoriaCaixa categoriaCaixa, Compra compra, TipoCaixa tipo, StatusCaixa status, 
+
+	public Caixa(CategoriaCaixa categoriaCaixa, Compra compra, TipoCaixa tipo, StatusCaixa status,
 			BigDecimal valor, Date data) {
 		this.categoriaCaixa = categoriaCaixa;
 		this.compra = compra;
@@ -40,8 +40,8 @@ public class Caixa {
 		this.valor = valor;
 		this.data = data;
 	}
-	
-	public Caixa(CategoriaCaixa categoriaCaixa, Venda venda, TipoCaixa tipo, StatusCaixa status, 
+
+	public Caixa(CategoriaCaixa categoriaCaixa, Venda venda, TipoCaixa tipo, StatusCaixa status,
 			BigDecimal valor, Date data) {
 		this.categoriaCaixa = categoriaCaixa;
 		this.venda = venda;
@@ -50,7 +50,7 @@ public class Caixa {
 		this.valor = valor;
 		this.data = data;
 	}
-	
+
 	public Caixa(CategoriaCaixa categoriaCaixa, TipoCaixa tipo, StatusCaixa status, BigDecimal valor, Date data) {
 		this.categoriaCaixa = categoriaCaixa;
 		this.tipo = tipo;

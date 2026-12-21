@@ -6,7 +6,7 @@ import java.sql.Date;
 import br.com.atelya.model.enums.StatusProducao;
 
 public class Producao {
-	
+
 	private Integer id;
 	private Peca peca;
 	private Usuario usuario;
@@ -15,10 +15,10 @@ public class Producao {
 	private Date data;
 	private StatusProducao status;
 	private String tamanho;
-	
+
 	public Producao() {}
-	
-	public Producao(Integer id, Peca peca, Usuario usuario, Integer tempoGasto, BigDecimal pesoFinal, 
+
+	public Producao(Integer id, Peca peca, Usuario usuario, Integer tempoGasto, BigDecimal pesoFinal,
 			Date data, StatusProducao status, String tamanho) {
 		this.id = id;
 		this.peca = peca;
@@ -29,7 +29,7 @@ public class Producao {
 		this.status = status;
 		this.tamanho = tamanho;
 	}
-	
+
 	public Producao(Peca peca, Usuario usuario, Integer tempoGasto, BigDecimal pesoFinal,
 			Date data, StatusProducao status, String tamanho) {
 		this.peca = peca;
@@ -40,7 +40,7 @@ public class Producao {
 		this.status = status;
 		this.tamanho = tamanho;
 	}
-	
+
 	public Producao(Peca peca, Integer tempoGasto, BigDecimal pesoFinal,
 			Date data, StatusProducao status, String tamanho) {
 		this.peca = peca;
@@ -114,5 +114,5 @@ public class Producao {
 	public void setTamanho(String tamanho) {
 		this.tamanho = tamanho;
 	}
-	
+
 }

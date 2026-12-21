@@ -3,14 +3,14 @@ package br.com.atelya.model;
 import java.math.BigDecimal;
 
 public class ItemVenda {
-	
+
 	private Venda venda;
 	private Producao producao;
 	private Integer quantidade;
 	private BigDecimal valorUnitario;
-	
+
 	public ItemVenda() {}
-	
+
 	public ItemVenda(Venda venda, Producao producao, Integer quantidade, BigDecimal valorUnitario) {
 		this.venda = venda;
 		this.producao = producao;
@@ -49,5 +49,5 @@ public class ItemVenda {
 	public void setValor(BigDecimal valorUnitario) {
 		this.valorUnitario = valorUnitario;
 	}
-	
+
 }

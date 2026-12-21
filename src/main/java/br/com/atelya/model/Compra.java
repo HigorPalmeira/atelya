@@ -4,27 +4,27 @@ import java.math.BigDecimal;
 import java.sql.Date;
 
 public class Compra {
-	
+
 	private Integer id;
 	private Usuario usuario;
 	private Date data;
 	private BigDecimal valor;
-	
+
 	public Compra() {}
-	
+
 	public Compra(Integer id, Usuario usuario, Date data, BigDecimal valor) {
 		this.id = id;
 		this.usuario = usuario;
 		this.data = data;
 		this.valor = valor;
 	}
-	
+
 	public Compra(Usuario usuario, Date data, BigDecimal valor) {
 		this.usuario = usuario;
 		this.data = data;
 		this.valor = valor;
 	}
-	
+
 	public Compra(Date data, BigDecimal valor) {
 		this.data = data;
 		this.valor = valor;

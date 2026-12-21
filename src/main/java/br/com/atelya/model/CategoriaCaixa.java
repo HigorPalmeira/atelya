@@ -1,19 +1,19 @@
 package br.com.atelya.model;
 
 public class CategoriaCaixa {
-	
+
 	private Integer id;
 	private String nome;
 	private String descricao;
-	
+
 	public CategoriaCaixa() {}
-	
+
 	public CategoriaCaixa(Integer id, String nome, String descricao) {
 		this.id = id;
 		this.nome = nome;
 		this.descricao = descricao;
 	}
-	
+
 	public CategoriaCaixa(String nome, String descricao) {
 		this.nome = nome;
 		this.descricao = descricao;

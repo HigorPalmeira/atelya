@@ -3,7 +3,7 @@ package br.com.atelya.model;
 import java.math.BigDecimal;
 
 public class Material {
-	
+
 	private Integer id;
 	private TipoMaterial tipoMaterial;
 	private Cor cor;
@@ -12,10 +12,10 @@ public class Material {
 	private Integer quantidade;
 	private String unidadeMedida;
 	private BigDecimal valor;
-	
+
 	public Material() {}
-	
-	public Material(Integer id, TipoMaterial tipoMaterial, Cor cor, String nome, 
+
+	public Material(Integer id, TipoMaterial tipoMaterial, Cor cor, String nome,
 			String descricao, Integer quantidade, String unidadeMedida, BigDecimal valor) {
 		this.id = id;
 		this.tipoMaterial = tipoMaterial;
@@ -26,8 +26,8 @@ public class Material {
 		this.unidadeMedida = unidadeMedida;
 		this.valor = valor;
 	}
-	
-	public Material(TipoMaterial tipoMaterial, Cor cor, String nome, String descricao, 
+
+	public Material(TipoMaterial tipoMaterial, Cor cor, String nome, String descricao,
 			Integer quantidade, String unidadeMedida, BigDecimal valor) {
 		this.tipoMaterial = tipoMaterial;
 		this.cor = cor;

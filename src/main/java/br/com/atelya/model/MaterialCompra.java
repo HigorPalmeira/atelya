@@ -3,14 +3,14 @@ package br.com.atelya.model;
 import java.math.BigDecimal;
 
 public class MaterialCompra {
-	
+
 	private Material material;
 	private Compra compra;
 	private BigDecimal valorUnitario;
 	private Integer quantidade;
-	
+
 	public MaterialCompra() {}
-	
+
 	public MaterialCompra(Material material, Compra compra, BigDecimal valorUnitario, Integer quantidade) {
 		this.material = material;
 		this.compra = compra;

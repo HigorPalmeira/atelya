@@ -6,16 +6,16 @@ import java.sql.Date;
 import br.com.atelya.model.enums.StatusVenda;
 
 public class Venda {
-	
+
 	private Integer id;
 	private Cliente cliente;
 	private Usuario usuario;
 	private Date data;
 	private BigDecimal valor;
 	private StatusVenda status;
-	
+
 	public Venda() {}
-	
+
 	public Venda(Integer id, Cliente cliente, Usuario usuario, Date data, BigDecimal valor, StatusVenda status) {
 		this.id = id;
 		this.cliente = cliente;
@@ -24,7 +24,7 @@ public class Venda {
 		this.valor = valor;
 		this.status = status;
 	}
-	
+
 	public Venda(Cliente cliente, Usuario usuario, Date data, BigDecimal valor, StatusVenda status) {
 		this.cliente = cliente;
 		this.usuario = usuario;
@@ -32,7 +32,7 @@ public class Venda {
 		this.valor = valor;
 		this.status = status;
 	}
-	
+
 	public Venda(Cliente cliente, Date data, BigDecimal valor, StatusVenda status) {
 		this.cliente = cliente;
 		this.data = data;
@@ -87,5 +87,5 @@ public class Venda {
 	public void setStatus(StatusVenda status) {
 		this.status = status;
 	}
-	
+
 }

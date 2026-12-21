@@ -1,19 +1,19 @@
 package br.com.atelya.model;
 
 public class Cliente {
-	
+
 	private Integer id;
 	private String nome;
 	private String telefone;
-	
+
 	public Cliente() {}
-	
+
 	public Cliente(Integer id, String nome, String telefone) {
 		this.id = id;
 		this.nome = nome;
 		this.telefone = telefone;
 	}
-	
+
 	public Cliente(String nome, String telefone) {
 		this.nome = nome;
 		this.telefone = telefone;

@@ -1,19 +1,19 @@
 package br.com.atelya.model;
 
 public class Cor {
-	
+
 	private Integer id;
 	private String nome;
 	private String descricao;
-	
+
 	public Cor() {}
-	
+
 	public Cor(Integer id, String nome, String descricao) {
 		this.id = id;
 		this.nome = nome;
 		this.descricao = descricao;
 	}
-	
+
 	public Cor(String nome, String descricao) {
 		this.nome = nome;
 		this.descricao = descricao;
