@@ -1,0 +1,57 @@
+package br.com.atelya.controller;
+
+import java.io.IOException;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import br.com.atelya.dao.ProducaoDAO;
+import br.com.atelya.utils.ConnectionDB;
+
+/**
+ * Servlet implementation class ProducaoController
+ */
+@WebServlet(name = "/ProducaoController", urlPatterns = { "/ProducaoController", "/InserirProducao", "/ListarProducao",
+		"/AtualizarProducao", "/DeletarProducao" })
+public class ProducaoController extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+
+	private ProducaoDAO producaoDao;
+
+	@Override
+	public void init() throws ServletException {
+
+		try {
+
+			producaoDao = new ProducaoDAO(ConnectionDB.getConnection());
+
+		} catch (Exception e) {
+			throw new ServletException("Erro ao inicializar ProducaoDAO", e);
+		}
+
+	}
+
+	/**
+	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse
+	 *      response)
+	 */
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		// TODO Auto-generated method stub
+		response.getWriter().append("Served at: ").append(request.getContextPath());
+	}
+
+	/**
+	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse
+	 *      response)
+	 */
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		// TODO Auto-generated method stub
+		doGet(request, response);
+	}
+
+}
