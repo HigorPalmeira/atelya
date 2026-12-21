@@ -1,19 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
-  <display-name>Atelya</display-name>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+	id="WebApp_ID" version="4.0">
+	<display-name>Atelya</display-name>
 
-  <welcome-file-list>
-    <welcome-file>index.html</welcome-file>
-    <welcome-file>index.jsp</welcome-file>
-    <welcome-file>index.htm</welcome-file>
-    <welcome-file>default.html</welcome-file>
-    <welcome-file>default.jsp</welcome-file>
-    <welcome-file>default.htm</welcome-file>
-  </welcome-file-list>
+	<welcome-file-list>
+		<welcome-file>index.html</welcome-file>
+		<welcome-file>index.jsp</welcome-file>
+		<welcome-file>index.htm</welcome-file>
+		<welcome-file>default.html</welcome-file>
+		<welcome-file>default.jsp</welcome-file>
+		<welcome-file>default.htm</welcome-file>
+	</welcome-file-list>
 
-  <servlet>
-  	<servlet-name>CorController</servlet-name>
-  	<servlet-class>br.com.atelya.controller.CorController</servlet-class>
-  </servlet>
+
+	<servlet>
+		<servlet-name>CaixaController</servlet-name>
+		<servlet-class>br.com.atelya.controller.CaixaController</servlet-class>
+	</servlet>
+
+	<servlet>
+		<servlet-name>CategoriaCaixaController</servlet-name>
+		<servlet-class>br.com.atelya.controller.CategoriaCaixaController</servlet-class>
+	</servlet>
+
+	<servlet>
+		<servlet-name>ClienteController</servlet-name>
+		<servlet-class>br.com.atelya.controller.ClienteController</servlet-class>
+	</servlet>
+
+	<servlet>
+		<servlet-name>CompraController</servlet-name>
+		<servlet-class>br.com.atelya.controller.CompraController</servlet-class>
+	</servlet>
+
+	<servlet>
+		<servlet-name>CorController</servlet-name>
+		<servlet-class>br.com.atelya.controller.CorController</servlet-class>
+	</servlet>
+
+	<servlet>
+		<servlet-name>MaterialController</servlet-name>
+		<servlet-class>br.com.atelya.controller.MaterialController</servlet-class>
+	</servlet>
+
+	<servlet>
+		<servlet-name>PecaController</servlet-name>
+		<servlet-class>br.com.atelya.controller.PecaController</servlet-class>
+	</servlet>
+
+	<servlet>
+		<servlet-name>ProducaoController</servlet-name>
+		<servlet-class>br.com.atelya.controller.ProducaoController</servlet-class>
+	</servlet>
+
+	<servlet>
+		<servlet-name>TipoMaterialController</servlet-name>
+		<servlet-class>br.com.atelya.controller.TipoMaterialController</servlet-class>
+	</servlet>
+
+	<servlet>
+		<servlet-name>UsuarioController</servlet-name>
+		<servlet-class>br.com.atelya.controller.UsuarioController</servlet-class>
+	</servlet>
+
+	<servlet>
+		<servlet-name>VendaController</servlet-name>
+		<servlet-class>br.com.atelya.controller.VendaController</servlet-class>
+	</servlet>
 
 </web-app>
