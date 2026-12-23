@@ -12,7 +12,7 @@
 	
 	<a href="${pageContext.request.contextPath}/CorController">Cor</a>
 	
-	<form action="./CorController" method="POST">
+	<form action="./InserirCor" method="POST">
 		
 		<input type="hidden" name="action" value="add">
 		
