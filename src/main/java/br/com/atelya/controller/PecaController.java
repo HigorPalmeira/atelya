@@ -1,6 +1,7 @@
 package br.com.atelya.controller;
 
 import java.io.IOException;
+import java.util.List;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -9,6 +10,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import br.com.atelya.dao.PecaDAO;
+import br.com.atelya.model.Peca;
 import br.com.atelya.utils.ConnectionDB;
 
 /**
@@ -40,8 +42,26 @@ public class PecaController extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		response.getWriter().append("Served at: ").append(request.getContextPath());
+		
+		String path = request.getServletPath();
+
+		try {
+			
+			switch(path) {
+				case "/PecaController":
+				case "/ListarPeca":
+					listarPeca(request, response);
+					break;
+
+				default:
+					listarPeca(request, response);
+					break;
+			}
+
+		} catch (Exception e) {
+			throw new ServletException(e);
+		}
+
 	}
 
 	/**
@@ -50,8 +70,79 @@ public class PecaController extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		doGet(request, response);
+		
+		String path = request.getServletPath();
+
+		try {
+			
+			switch(path) {
+				case "/InserirPeca":
+					addPeca(request, response);
+					break;
+
+				case "/AtualizarPeca":
+					atualizarPeca(request, response);
+					break;
+
+				case "/DeletarPeca":
+					excluirPeca(request, response);
+					break;
+
+				default:
+					listarPeca(request, response);
+					break;
+			}
+
+		} catch (Exception e) {
+			throw new ServletException(e);
+		}
+
+	}
+
+	private void addPeca(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+		String nome = request.getParameter("nome");
+		String descricao = request.getParameter("descricao");
+
+		Peca peca = new Peca(nome, descricao);
+
+		pecaDao.addPeca(peca);
+
+		response.sendRedirect("index.jsp");
+
+	}
+
+	private void listarPeca(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+		List<Peca> listaPecas = pecaDao.listarPecas();
+		request.setAttribute("listaPecas", listaPecas);
+		RequestDispatcher dispatcher = request.getRequestDispatcher("listaPecas.jsp");
+		dispatcher.forward(request, response);
+
+	}
+
+	private void atualizarPeca(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+		Integer id = Integer.parseInt(request.getParameter("id"));
+		String nome = request.getParameter("nome");
+		String descricao = request.getParameter("descricao");
+
+		Peca peca = new Peca(id, nome, descricao);
+
+		pecaDao.atualizarPeca(peca);
+
+		response.sendRedirect("index.jsp");
+
+	}
+
+	private void excluirPeca(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+		Integer id = Integer.parseInt(request.getParameter("id"));
+
+		pecaDao.excluirPeca(id);
+
+		response.sendRedirect("index.jsp");
+
 	}
 
 }

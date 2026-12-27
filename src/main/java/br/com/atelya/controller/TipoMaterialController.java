@@ -1,6 +1,7 @@
 package br.com.atelya.controller;
 
 import java.io.IOException;
+import java.util.List;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -9,6 +10,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import br.com.atelya.dao.TipoMaterialDAO;
+import br.com.atelya.model.TipoMaterial;
 import br.com.atelya.utils.ConnectionDB;
 
 /**
@@ -40,8 +42,29 @@ public class TipoMaterialController extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		response.getWriter().append("Served at: ").append(request.getContextPath());
+		
+		String path = request.getServletPath();
+
+		try {
+			
+			switch(path) {
+				case "/TipoMaterialController":
+					listarTipoMaterial(request, response);
+					break;
+
+				case "/ListarTipoMaterial":
+					listarTipoMaterial(request, response);
+					break;
+
+				default:
+					listarTipoMaterial(request, response);
+					break;
+			}
+
+		} catch (Exception e) {
+			throw new ServletException(e);
+		}
+
 	}
 
 	/**
@@ -50,8 +73,79 @@ public class TipoMaterialController extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		doGet(request, response);
+		
+		String path = request.getServletPath();
+
+		try {
+
+			switch(path) {
+				case "/InserirTipoMaterial":
+					addTipoMaterial(request, response);
+					break;
+
+				case "/AtualizarTipoMaterial":
+					atualizarTipoMaterial(request, response);
+					break;
+
+				case "/DeletarTipoMaterial":
+					excluirTipoMaterial(request, response);
+					break;
+
+				default:
+					listarTipoMaterial(request, response);
+					break;
+			}
+			
+		} catch (Exception e) {
+			throw new ServletException(e);
+		}
+
+	}
+
+	private void addTipoMaterial(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+		String nome = request.getParameter("nome");
+		String descricao = request.getParameter("descricao");
+
+		TipoMaterial tipoMaterial = new TipoMaterial(nome, descricao);
+
+		tipoMaterialDao.addTipoMaterial(tipoMaterial);
+
+		response.sendRedirect("index.jsp");
+
+	}
+
+	private void listarTipoMaterial(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+		List<TipoMaterial> listaTiposMaterial = tipoMaterialDao.listarTiposMaterial();
+		request.setAttribute("listaTiposMaterial", listaTiposMaterial);
+		RequestDispatcher dispatcher = request.getRequestDispatcher("listaTipoMaterial.jsp");
+		dispatcher.forward(request, response);
+
+	}
+
+	private void atualizarTipoMaterial(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+		Integer id = Integer.parseInt(request.getParameter("id"));
+		String nome = request.getParameter("nome");
+		String descricao = request.getParameter("descricao");
+
+		TipoMaterial tipoMaterial = new TipoMaterial(id, nome, descricao);
+
+		tipoMaterialDao.atualizarTipoMaterial(tipoMaterial);
+
+		response.sendRedirect("index.jsp");
+
+	}
+
+	private void excluirTipoMaterial(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+		Integer id = Integer.parseInt(request.getParameter("id"));
+
+		tipoMaterialDao.excluirTipoMaterial(id);
+
+		response.sendRedirect("index.jsp");
+
 	}
 
 }
