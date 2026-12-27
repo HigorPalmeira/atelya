@@ -1,8 +1,10 @@
 package br.com.atelya.controller;
 
 import java.io.IOException;
+import java.sql.SQLException;
 import java.util.List;
 
+import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -102,7 +104,7 @@ public class TipoMaterialController extends HttpServlet {
 
 	}
 
-	private void addTipoMaterial(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	private void addTipoMaterial(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, SQLException {
 
 		String nome = request.getParameter("nome");
 		String descricao = request.getParameter("descricao");
@@ -115,7 +117,7 @@ public class TipoMaterialController extends HttpServlet {
 
 	}
 
-	private void listarTipoMaterial(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	private void listarTipoMaterial(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, SQLException {
 
 		List<TipoMaterial> listaTiposMaterial = tipoMaterialDao.listarTiposMaterial();
 		request.setAttribute("listaTiposMaterial", listaTiposMaterial);
@@ -124,7 +126,7 @@ public class TipoMaterialController extends HttpServlet {
 
 	}
 
-	private void atualizarTipoMaterial(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	private void atualizarTipoMaterial(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, SQLException {
 
 		Integer id = Integer.parseInt(request.getParameter("id"));
 		String nome = request.getParameter("nome");
@@ -138,7 +140,7 @@ public class TipoMaterialController extends HttpServlet {
 
 	}
 
-	private void excluirTipoMaterial(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	private void excluirTipoMaterial(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, SQLException {
 
 		Integer id = Integer.parseInt(request.getParameter("id"));
 

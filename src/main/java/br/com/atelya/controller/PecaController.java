@@ -1,8 +1,10 @@
 package br.com.atelya.controller;
 
 import java.io.IOException;
+import java.sql.SQLException;
 import java.util.List;
 
+import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -99,7 +101,7 @@ public class PecaController extends HttpServlet {
 
 	}
 
-	private void addPeca(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	private void addPeca(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, SQLException {
 
 		String nome = request.getParameter("nome");
 		String descricao = request.getParameter("descricao");
@@ -112,7 +114,7 @@ public class PecaController extends HttpServlet {
 
 	}
 
-	private void listarPeca(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	private void listarPeca(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, SQLException {
 
 		List<Peca> listaPecas = pecaDao.listarPecas();
 		request.setAttribute("listaPecas", listaPecas);
@@ -121,7 +123,7 @@ public class PecaController extends HttpServlet {
 
 	}
 
-	private void atualizarPeca(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	private void atualizarPeca(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, SQLException {
 
 		Integer id = Integer.parseInt(request.getParameter("id"));
 		String nome = request.getParameter("nome");
@@ -135,7 +137,7 @@ public class PecaController extends HttpServlet {
 
 	}
 
-	private void excluirPeca(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	private void excluirPeca(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, SQLException {
 
 		Integer id = Integer.parseInt(request.getParameter("id"));
 

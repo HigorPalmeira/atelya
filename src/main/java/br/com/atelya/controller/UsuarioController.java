@@ -1,8 +1,11 @@
 package br.com.atelya.controller;
 
 import java.io.IOException;
+import java.security.NoSuchAlgorithmException;
+import java.sql.SQLException;
 import java.util.List;
 
+import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -103,7 +106,7 @@ public class UsuarioController extends HttpServlet {
 
 	}
 
-	private void addUsuario(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	private void addUsuario(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, NoSuchAlgorithmException, SQLException {
 
 		String nome = request.getParameter("nome");
 		String email = request.getParameter("email");
@@ -124,7 +127,7 @@ public class UsuarioController extends HttpServlet {
 
 	}
 
-	private void listarUsuario(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	private void listarUsuario(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, SQLException {
 
 		List<Usuario> listaUsuarios = usuarioDao.listarUsuarios();
 		request.setAttribute("listaUsuarios", listaUsuarios);
@@ -133,7 +136,7 @@ public class UsuarioController extends HttpServlet {
 
 	}
 
-	private void atualizarUsuario(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	private void atualizarUsuario(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, NoSuchAlgorithmException, SQLException {
 
 		Integer id = Integer.parseInt(request.getParameter("id"));
 		String nome = request.getParameter("nome");
@@ -155,7 +158,7 @@ public class UsuarioController extends HttpServlet {
 
 	}
 
-	private void excluirUsuario(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	private void excluirUsuario(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, SQLException {
 
 		Integer id = Integer.parseInt("id");
 
