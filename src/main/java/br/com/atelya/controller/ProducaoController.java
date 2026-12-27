@@ -3,8 +3,10 @@ package br.com.atelya.controller;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Date;
+import java.sql.SQLException;
 import java.util.List;
 
+import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -104,12 +106,12 @@ public class ProducaoController extends HttpServlet {
 
 	}
 
-	private void addProducao(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	private void addProducao(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, SQLException {
 
 		String paramIdPeca = request.getParameter("idPeca");
 		String paramIdUsuario = request.getParameter("idUsuario");
 		
-		Integer tempoGasto = request.getParameter("tempoGasto");
+		Integer tempoGasto = Integer.parseInt(request.getParameter("tempoGasto"));
 		BigDecimal pesoFinal = new BigDecimal(request.getParameter("pesoFinal"));
 		Date data = Date.valueOf(request.getParameter("data"));
 		StatusProducao status = StatusProducao.valueOf(request.getParameter("statusProducao"));
@@ -139,7 +141,7 @@ public class ProducaoController extends HttpServlet {
 
 	}
 
-	private void listarProducao(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	private void listarProducao(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, SQLException {
 
 		List<Producao> listaProducoes = producaoDao.listarProducoes();
 		request.setAttribute("listaProducoes", listaProducoes);
@@ -148,14 +150,14 @@ public class ProducaoController extends HttpServlet {
 
 	}
 
-	private void atualizarProducao(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	private void atualizarProducao(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, SQLException {
 
 		Integer idProducao = Integer.parseInt(request.getParameter("idProducao"));
 
 		String paramIdPeca = request.getParameter("idPeca");
 		String paramIdUsuario = request.getParameter("idUsuario");
 		
-		Integer tempoGasto = request.getParameter("tempoGasto");
+		Integer tempoGasto = Integer.parseInt(request.getParameter("tempoGasto"));
 		BigDecimal pesoFinal = new BigDecimal(request.getParameter("pesoFinal"));
 		Date data = Date.valueOf(request.getParameter("data"));
 		StatusProducao status = StatusProducao.valueOf(request.getParameter("statusProducao"));
@@ -185,7 +187,7 @@ public class ProducaoController extends HttpServlet {
 
 	}
 
-	private void excluirProducao(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	private void excluirProducao(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, SQLException {
 
 		Integer id = Integer.parseInt(request.getParameter("idProducao"));
 

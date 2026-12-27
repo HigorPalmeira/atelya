@@ -3,8 +3,10 @@ package br.com.atelya.controller;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Date;
+import java.sql.SQLException;
 import java.util.List;
 
+import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -107,7 +109,7 @@ public class VendaController extends HttpServlet {
 
 	}
 
-	private void addVenda(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	private void addVenda(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, SQLException {
 
 		String paramIdCliente = request.getParameter("idCliente");
 		String paramIdUsuario = request.getParameter("idUsuario");
@@ -140,7 +142,7 @@ public class VendaController extends HttpServlet {
 
 	}
 
-	private void listarVenda(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	private void listarVenda(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, SQLException {
 
 		List<Venda> listaVendas = vendaDao.listarVendas();
 		request.setAttribute("listaVendas", listaVendas);
@@ -149,7 +151,7 @@ public class VendaController extends HttpServlet {
 
 	}
 
-	private void atualizarVenda(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	private void atualizarVenda(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, SQLException {
 
 		Integer idVenda = Integer.parseInt(request.getParameter("idVenda"));
 
@@ -160,7 +162,7 @@ public class VendaController extends HttpServlet {
 		BigDecimal valor = new BigDecimal(request.getParameter("valor"));
 		StatusVenda status = StatusVenda.valueOf(request.getParameter("status"));
 
-		Venda venda = new Venda(null, null, data, valor, status);
+		Venda venda = new Venda(idVenda, null, null, data, valor, status);
 
 		if (paramIdCliente != null && !paramIdCliente.isBlank()) {
 			Integer idCliente = Integer.parseInt(paramIdCliente);
@@ -184,7 +186,7 @@ public class VendaController extends HttpServlet {
 
 	}
 
-	private void excluirVenda(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	private void excluirVenda(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, SQLException {
 
 		Integer id = Integer.parseInt(request.getParameter("id"));
 
