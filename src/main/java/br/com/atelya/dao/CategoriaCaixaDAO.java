@@ -19,12 +19,11 @@ public class CategoriaCaixaDAO {
 
 	public void addCategoriaCaixa(CategoriaCaixa categoriaCaixa) throws SQLException {
 
-		String dml = "insert into categoria_caixa (nome_categoriacaixa, descricao_categoriacaixa) values (?, ?)";
+		String dml = "insert into categoria_caixa (nome_categoriacaixa) values (?)";
 
 		PreparedStatement stmt = connection.prepareStatement(dml);
 
 		stmt.setString(1, categoriaCaixa.getNome());
-		stmt.setString(2, categoriaCaixa.getDescricao());
 
 		stmt.executeUpdate();
 
@@ -45,8 +44,7 @@ public class CategoriaCaixaDAO {
 
 			Integer id = rset.getInt("id_categoriacaixa");
 			String nome = rset.getString("nome_categoriacaixa");
-			String descricao = rset.getString("descricao_categoriacaixa");
-			CategoriaCaixa categoriaCaixa = new CategoriaCaixa(id, nome, descricao);
+			CategoriaCaixa categoriaCaixa = new CategoriaCaixa(id, nome);
 
 			categoriasCaixa.add(categoriaCaixa);
 
@@ -61,12 +59,11 @@ public class CategoriaCaixaDAO {
 
 	public void atualizarCategoriaCaixa(CategoriaCaixa categoriaCaixa) throws SQLException {
 
-		String dml = "update categoria_caixa set nome_categoriacaixa = ?, descricao_categoriacaixa = ? where id_categoriacaixa = ?";
+		String dml = "update categoria_caixa set nome_categoriacaixa = ? where id_categoriacaixa = ?";
 
 		PreparedStatement stmt = connection.prepareStatement(dml);
 
 		stmt.setString(1, categoriaCaixa.getNome());
-		stmt.setString(2, categoriaCaixa.getDescricao());
 
 		stmt.executeUpdate();
 

@@ -98,8 +98,7 @@ public class CaixaDAO {
 
 			CategoriaCaixa categoriaCaixa = new CategoriaCaixa(
 					rset.getInt("id_categoriacaixa"),
-					rset.getString("nome_categoriacaixa"),
-					rset.getString("descricao_categoriacaixa")
+					rset.getString("nome_categoriacaixa")
 					);
 
 			Caixa caixa = new Caixa(
