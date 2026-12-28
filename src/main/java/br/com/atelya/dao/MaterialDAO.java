@@ -52,8 +52,7 @@ public class MaterialDAO {
 
 			Cor cor = new Cor(
 					rset.getInt("id_cor_material"),
-					rset.getString("nome_cor_material"),
-					rset.getString("descricao_cor_material")
+					rset.getString("nome_cor_material")
 					);
 
 			TipoMaterial tipoMaterial = new TipoMaterial(

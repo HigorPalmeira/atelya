@@ -19,12 +19,11 @@ public class CorDAO {
 
 	public void addCor(Cor cor) throws SQLException {
 
-		String dml = "insert into cor (nome_cor, descricao_cor) values (?, ?)";
+		String dml = "insert into cor (nome_cor) values (?)";
 
 		PreparedStatement stmt = connection.prepareStatement(dml);
 
 		stmt.setString(1, cor.getNome());
-		stmt.setString(2, cor.getDescricao());
 
 		stmt.executeUpdate();
 
@@ -45,8 +44,7 @@ public class CorDAO {
 
 			Integer id = rset.getInt("id_cor");
 			String nome = rset.getString("nome_cor");
-			String descricao = rset.getString("descricao_cor");
-			Cor cor = new Cor(id, nome, descricao);
+			Cor cor = new Cor(id, nome);
 
 			cores.add(cor);
 
@@ -61,13 +59,12 @@ public class CorDAO {
 
 	public void atualizarCor(Cor cor) throws SQLException {
 
-		String dml = "update cor set nome_cor = ?, descricao_cor = ? where id_cor = ?";
+		String dml = "update cor set nome_cor = ? where id_cor = ?";
 
 		PreparedStatement stmt = connection.prepareStatement(dml);
 
 		stmt.setString(1, cor.getNome());
-		stmt.setString(2, cor.getDescricao());
-		stmt.setInt(3, cor.getId());
+		stmt.setInt(2, cor.getId());
 
 		stmt.executeUpdate();
 		stmt.close();

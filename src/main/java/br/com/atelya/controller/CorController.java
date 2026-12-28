@@ -117,9 +117,8 @@ public class CorController extends HttpServlet {
 	private void addCor(HttpServletRequest request, HttpServletResponse response) throws SQLException, IOException {
 
 		String nome = request.getParameter("nome");
-		String descricao = request.getParameter("descricao");
 
-		Cor cor = new Cor(nome, descricao);
+		Cor cor = new Cor(nome);
 		corDao.addCor(cor);
 
 		response.sendRedirect("index.jsp");
@@ -140,9 +139,8 @@ public class CorController extends HttpServlet {
 		Integer id = Integer.parseInt(request.getParameter("id"));
 
 		String nomeNovo = request.getParameter("nome");
-		String descricaoNova = request.getParameter("descricao");
 
-		Cor cor = new Cor(id, nomeNovo, descricaoNova);
+		Cor cor = new Cor(id, nomeNovo);
 
 		corDao.atualizarCor(cor);
 
