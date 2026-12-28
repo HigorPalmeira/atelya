@@ -4,19 +4,16 @@ public class CategoriaCaixa {
 
 	private Integer id;
 	private String nome;
-	private String descricao;
 
 	public CategoriaCaixa() {}
 
-	public CategoriaCaixa(Integer id, String nome, String descricao) {
+	public CategoriaCaixa(Integer id, String nome) {
 		this.id = id;
 		this.nome = nome;
-		this.descricao = descricao;
 	}
 
-	public CategoriaCaixa(String nome, String descricao) {
+	public CategoriaCaixa(String nome) {
 		this.nome = nome;
-		this.descricao = descricao;
 	}
 
 	public Integer getId() {
@@ -33,14 +30,6 @@ public class CategoriaCaixa {
 
 	public void setNome(String nome) {
 		this.nome = nome;
-	}
-
-	public String getDescricao() {
-		return descricao;
-	}
-
-	public void setDescricao(String descricao) {
-		this.descricao = descricao;
 	}
 
 }

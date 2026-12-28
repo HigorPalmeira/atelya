@@ -114,9 +114,8 @@ public class CategoriaCaixaController extends HttpServlet {
 	private void addCategoriaCaixa(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, SQLException {
 	
 		String nome = request.getParameter("nome");
-		String descricao = request.getParameter("descricao");
 		
-		CategoriaCaixa categoriaCaixa = new CategoriaCaixa(nome, descricao);
+		CategoriaCaixa categoriaCaixa = new CategoriaCaixa(nome);
 		
 		categoriaCaixaDao.addCategoriaCaixa(categoriaCaixa);
 		
@@ -137,9 +136,8 @@ public class CategoriaCaixaController extends HttpServlet {
 		
 		Integer id = Integer.parseInt(request.getParameter("id"));
 		String nomeNovo = request.getParameter("nome");
-		String descricaoNova = request.getParameter("descricao");
 		
-		CategoriaCaixa categoriaCaixa = new CategoriaCaixa(id, nomeNovo, descricaoNova);
+		CategoriaCaixa categoriaCaixa = new CategoriaCaixa(id, nomeNovo);
 		
 		categoriaCaixaDao.atualizarCategoriaCaixa(categoriaCaixa);
 		
