@@ -64,6 +64,7 @@ public class CategoriaCaixaDAO {
 		PreparedStatement stmt = connection.prepareStatement(dml);
 
 		stmt.setString(1, categoriaCaixa.getNome());
+		stmt.setInt(2, categoriaCaixa.getId());
 
 		stmt.executeUpdate();
 
