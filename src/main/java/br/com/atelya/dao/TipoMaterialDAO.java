@@ -19,12 +19,11 @@ public class TipoMaterialDAO {
 
 	public void addTipoMaterial(TipoMaterial tipoMaterial) throws SQLException {
 
-		String dml = "insert into tipo_material (nome_tipomaterial, descricao_tipomaterial) values (?, ?)";
+		String dml = "insert into tipo_material (nome_tipomaterial) values (?)";
 
 		PreparedStatement stmt = connection.prepareStatement(dml);
 
 		stmt.setString(1, tipoMaterial.getNome());
-		stmt.setString(2, tipoMaterial.getDescricao());
 
 		stmt.executeUpdate();
 
@@ -45,8 +44,7 @@ public class TipoMaterialDAO {
 
 			Integer id = rset.getInt("id_tipomaterial");
 			String nome = rset.getString("nome_tipomaterial");
-			String descricao = rset.getString("descricao_tipomaterial");
-			TipoMaterial tipoMaterial = new TipoMaterial(id, nome, descricao);
+			TipoMaterial tipoMaterial = new TipoMaterial(id, nome);
 
 			tiposMaterial.add(tipoMaterial);
 
@@ -61,13 +59,12 @@ public class TipoMaterialDAO {
 
 	public void atualizarTipoMaterial(TipoMaterial tipoMaterial) throws SQLException {
 
-		String dml = "update tipo_material set nome_tipomaterial = ?, descricao_tipomaterial = ? where id_tipomaterial = ?";
+		String dml = "update tipo_material set nome_tipomaterial = ? where id_tipomaterial = ?";
 
 		PreparedStatement stmt = connection.prepareStatement(dml);
 
 		stmt.setString(1, tipoMaterial.getNome());
-		stmt.setString(2, tipoMaterial.getDescricao());
-		stmt.setInt(3, tipoMaterial.getId());
+		stmt.setInt(2, tipoMaterial.getId());
 
 		stmt.executeUpdate();
 

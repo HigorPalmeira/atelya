@@ -57,8 +57,7 @@ public class MaterialCompraDAO {
 
 			TipoMaterial tipoMaterial = new TipoMaterial(
 					rset.getInt("id_tipomaterial_material"),
-					rset.getString("nome_tipomaterial_material"),
-					rset.getString("descricao_tipomaterial_material")
+					rset.getString("nome_tipomaterial_material")
 					);
 
 			Material material = new Material(

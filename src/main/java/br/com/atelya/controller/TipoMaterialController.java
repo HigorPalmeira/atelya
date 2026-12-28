@@ -107,9 +107,8 @@ public class TipoMaterialController extends HttpServlet {
 	private void addTipoMaterial(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException, SQLException {
 
 		String nome = request.getParameter("nome");
-		String descricao = request.getParameter("descricao");
 
-		TipoMaterial tipoMaterial = new TipoMaterial(nome, descricao);
+		TipoMaterial tipoMaterial = new TipoMaterial(nome);
 
 		tipoMaterialDao.addTipoMaterial(tipoMaterial);
 
@@ -130,9 +129,8 @@ public class TipoMaterialController extends HttpServlet {
 
 		Integer id = Integer.parseInt(request.getParameter("id"));
 		String nome = request.getParameter("nome");
-		String descricao = request.getParameter("descricao");
 
-		TipoMaterial tipoMaterial = new TipoMaterial(id, nome, descricao);
+		TipoMaterial tipoMaterial = new TipoMaterial(id, nome);
 
 		tipoMaterialDao.atualizarTipoMaterial(tipoMaterial);
 
