@@ -18,6 +18,13 @@ public class Usuario {
 		this.papel = papel;
 	}
 
+	public Usuario(Integer id, String nome, String email, String papel) {
+		this.id = id;
+		this.nome = nome;
+		this.email = email;
+		this.papel = papel;
+	}
+	
 	public Usuario(String nome, String email, String senha, String papel) {
 		this.nome = nome;
 		this.email = email;
@@ -25,11 +32,6 @@ public class Usuario {
 		this.papel = papel;
 	}
 	
-	public Usuario(String nome, String email, String papel) {
-		this.nome = nome;
-		this.email = email;
-		this.papel = papel;
-	}
 
 	public Integer getId() {
 		return id;
