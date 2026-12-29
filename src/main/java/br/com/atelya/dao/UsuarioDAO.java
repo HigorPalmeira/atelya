@@ -38,7 +38,7 @@ public class UsuarioDAO {
 
 		List<Usuario> usuarios = new ArrayList<>();
 
-		String dql = "select * from usuario";
+		String dql = "select * from vw_usuario";
 
 		PreparedStatement stmt = connection.prepareStatement(dql);
 		ResultSet rset = stmt.executeQuery();
@@ -48,9 +48,8 @@ public class UsuarioDAO {
 			Integer id = rset.getInt("id_usuario");
 			String nome = rset.getString("nome_usuario");
 			String email = rset.getString("email_usuario");
-			String senha = rset.getString("senha_usuario");
 			String papel = rset.getString("papel_usuario");
-			Usuario usuario = new Usuario(id, nome, email, senha, papel);
+			Usuario usuario = new Usuario(id, nome, email, papel);
 
 			usuarios.add(usuario);
 
