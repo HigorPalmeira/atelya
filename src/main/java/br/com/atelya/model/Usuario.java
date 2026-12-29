@@ -24,6 +24,12 @@ public class Usuario {
 		this.senha = senha;
 		this.papel = papel;
 	}
+	
+	public Usuario(String nome, String email, String papel) {
+		this.nome = nome;
+		this.email = email;
+		this.papel = papel;
+	}
 
 	public Integer getId() {
 		return id;
