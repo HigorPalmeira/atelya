@@ -117,7 +117,7 @@ public class ProducaoController extends HttpServlet {
 		StatusProducao status = StatusProducao.valueOf(request.getParameter("statusProducao"));
 		String tamanho = request.getParameter("tamanho");
 
-		Producao producao = new Producao(null, tempoGasto, pesoFinal, data, status, tamanho);
+		Producao producao = new Producao(tempoGasto, pesoFinal, data, status, tamanho);
 
 		if (paramIdPeca != null && !paramIdPeca.isBlank()) {
 			Integer idPeca = Integer.parseInt(paramIdPeca);
@@ -163,7 +163,7 @@ public class ProducaoController extends HttpServlet {
 		StatusProducao status = StatusProducao.valueOf(request.getParameter("statusProducao"));
 		String tamanho = request.getParameter("tamanho");
 
-		Producao producao = new Producao(idProducao, null, null, tempoGasto, pesoFinal, data, status, tamanho);
+		Producao producao = new Producao(idProducao, tempoGasto, pesoFinal, data, status, tamanho);
 
 		if (paramIdPeca != null && !paramIdPeca.isBlank()) {
 			Integer idPeca = Integer.parseInt(paramIdPeca);

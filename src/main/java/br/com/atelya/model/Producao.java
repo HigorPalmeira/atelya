@@ -29,6 +29,16 @@ public class Producao {
 		this.status = status;
 		this.tamanho = tamanho;
 	}
+	
+	public Producao(Integer id, Integer tempoGasto, BigDecimal pesoFinal,
+			Date data, StatusProducao status, String tamanho) {
+		this.id = id;
+		this.tempoGasto = tempoGasto;
+		this.pesoFinal = pesoFinal;
+		this.data = data;
+		this.status = status;
+		this.tamanho = tamanho;
+	}
 
 	public Producao(Peca peca, Usuario usuario, Integer tempoGasto, BigDecimal pesoFinal,
 			Date data, StatusProducao status, String tamanho) {
@@ -44,6 +54,15 @@ public class Producao {
 	public Producao(Peca peca, Integer tempoGasto, BigDecimal pesoFinal,
 			Date data, StatusProducao status, String tamanho) {
 		this.peca = peca;
+		this.tempoGasto = tempoGasto;
+		this.pesoFinal = pesoFinal;
+		this.data = data;
+		this.status = status;
+		this.tamanho = tamanho;
+	}
+	
+	public Producao(Integer tempoGasto, BigDecimal pesoFinal,
+			Date data, StatusProducao status, String tamanho) {
 		this.tempoGasto = tempoGasto;
 		this.pesoFinal = pesoFinal;
 		this.data = data;
