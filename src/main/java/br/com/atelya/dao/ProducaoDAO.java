@@ -24,19 +24,19 @@ public class ProducaoDAO {
 
 		String dml = "insert into (peca, usuario, tempo_gasto_producao, peso_final_producao, data_producao, status_producao, tamanho_producao) values (?, ?, ?, ?, ?, ?, ?)";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+	
+			stmt.setInt(1, producao.getPeca().getId());
+			stmt.setInt(2, producao.getUsuario().getId());
+			stmt.setInt(3, producao.getTempoGasto());
+			stmt.setBigDecimal(4, producao.getPesoFinal());
+			stmt.setDate(5, producao.getData());
+			stmt.setString(6, producao.getStatus().getStatusProducao());
+			stmt.setString(7, producao.getTamanho());
+	
+			stmt.executeUpdate();
 
-		stmt.setInt(1, producao.getPeca().getId());
-		stmt.setInt(2, producao.getUsuario().getId());
-		stmt.setInt(3, producao.getTempoGasto());
-		stmt.setBigDecimal(4, producao.getPesoFinal());
-		stmt.setDate(5, producao.getData());
-		stmt.setString(6, producao.getStatus().getStatusProducao());
-		stmt.setString(7, producao.getTamanho());
-
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -46,42 +46,41 @@ public class ProducaoDAO {
 
 		String dql = "select * from vw_select_producao";
 
-		PreparedStatement stmt = connection.prepareStatement(dql);
-		ResultSet rset = stmt.executeQuery();
+		try (PreparedStatement stmt = connection.prepareStatement(dql);
+				ResultSet rset = stmt.executeQuery();) {
 
-		while(rset.next()) {
-
-			Peca peca = new Peca(
-					rset.getInt("id_peca_producao"),
-					rset.getString("nome_peca_producao"),
-					rset.getString("descricao_peca_producao")
-					);
-
-			Usuario usuario = new Usuario(
-					rset.getInt("id_usuario_producao"),
-					rset.getString("nome_usuario_producao"),
-					rset.getString("email_usuario_producao"),
-					null,
-					rset.getString("papel_usuario_producao")
-					);
-
-			Producao producao = new Producao(
-					rset.getInt("id_producao"),
-					peca,
-					usuario,
-					rset.getInt("tempo_gasto_producao"),
-					rset.getBigDecimal("peso_final_producao"),
-					rset.getDate("data_producao"),
-					StatusProducao.valueOf(rset.getString("status_producao")),
-					rset.getString("tamanho_producao")
-					);
-
-			producoes.add(producao);
+			while(rset.next()) {
+	
+				Peca peca = new Peca(
+						rset.getInt("id_peca_producao"),
+						rset.getString("nome_peca_producao"),
+						rset.getString("descricao_peca_producao")
+						);
+	
+				Usuario usuario = new Usuario(
+						rset.getInt("id_usuario_producao"),
+						rset.getString("nome_usuario_producao"),
+						rset.getString("email_usuario_producao"),
+						null,
+						rset.getString("papel_usuario_producao")
+						);
+	
+				Producao producao = new Producao(
+						rset.getInt("id_producao"),
+						peca,
+						usuario,
+						rset.getInt("tempo_gasto_producao"),
+						rset.getBigDecimal("peso_final_producao"),
+						rset.getDate("data_producao"),
+						StatusProducao.valueOf(rset.getString("status_producao")),
+						rset.getString("tamanho_producao")
+						);
+	
+				producoes.add(producao);
+	
+			}
 
 		}
-
-		rset.close();
-		stmt.close();
 
 		return producoes;
 
@@ -91,20 +90,20 @@ public class ProducaoDAO {
 
 		String dml = "update producao set peca = ?, usuario = ?, tempo_gasto_producao = ?, peso_final_producao  = ?, data_producao = ?, status_producao = ?, tamanho_producao = ? where id_producao = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setInt(1, producao.getPeca().getId());
-		stmt.setInt(2, producao.getUsuario().getId());
-		stmt.setInt(3, producao.getTempoGasto());
-		stmt.setBigDecimal(4, producao.getPesoFinal());
-		stmt.setDate(5, producao.getData());
-		stmt.setString(6, producao.getStatus().getStatusProducao());
-		stmt.setString(7, producao.getTamanho());
-		stmt.setInt(8, producao.getId());
+			stmt.setInt(1, producao.getPeca().getId());
+			stmt.setInt(2, producao.getUsuario().getId());
+			stmt.setInt(3, producao.getTempoGasto());
+			stmt.setBigDecimal(4, producao.getPesoFinal());
+			stmt.setDate(5, producao.getData());
+			stmt.setString(6, producao.getStatus().getStatusProducao());
+			stmt.setString(7, producao.getTamanho());
+			stmt.setInt(8, producao.getId());
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -112,13 +111,13 @@ public class ProducaoDAO {
 
 		String dml = "delete from producao where id_producao = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setInt(1, id);
+			stmt.setInt(1, id);
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 

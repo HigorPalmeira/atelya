@@ -21,14 +21,14 @@ public class CategoriaCaixaDAO {
 
 		String dml = "insert into categoria_caixa (nome_categoriacaixa) values (?)";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
-
-		stmt.setString(1, categoriaCaixa.getNome());
-
-		stmt.executeUpdate();
-
-		stmt.close();
-
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+			
+			stmt.setString(1, categoriaCaixa.getNome());
+			
+			stmt.executeUpdate();			
+			
+		}
+		
 	}
 
 	public List<CategoriaCaixa> listarCategoriasCaixa() throws SQLException {
@@ -36,22 +36,21 @@ public class CategoriaCaixaDAO {
 		List<CategoriaCaixa> categoriasCaixa = new ArrayList<>();
 
 		String dql = "select * from categoria_caixa";
-
-		PreparedStatement stmt = connection.prepareStatement(dql);
-		ResultSet rset = stmt.executeQuery();
-
-		while(rset.next()) {
-
-			Integer id = rset.getInt("id_categoriacaixa");
-			String nome = rset.getString("nome_categoriacaixa");
-			CategoriaCaixa categoriaCaixa = new CategoriaCaixa(id, nome);
-
-			categoriasCaixa.add(categoriaCaixa);
+		
+		try (PreparedStatement stmt = connection.prepareStatement(dql);
+				ResultSet rset = stmt.executeQuery();) {
+			
+			while(rset.next()) {
+				
+				Integer id = rset.getInt("id_categoriacaixa");
+				String nome = rset.getString("nome_categoriacaixa");
+				CategoriaCaixa categoriaCaixa = new CategoriaCaixa(id, nome);
+				
+				categoriasCaixa.add(categoriaCaixa);
+				
+			}
 
 		}
-
-		rset.close();
-		stmt.close();
 
 		return categoriasCaixa;
 
@@ -61,14 +60,14 @@ public class CategoriaCaixaDAO {
 
 		String dml = "update categoria_caixa set nome_categoriacaixa = ? where id_categoriacaixa = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+			
+			stmt.setString(1, categoriaCaixa.getNome());
+			stmt.setInt(2, categoriaCaixa.getId());
+			
+			stmt.executeUpdate();
 
-		stmt.setString(1, categoriaCaixa.getNome());
-		stmt.setInt(2, categoriaCaixa.getId());
-
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -76,13 +75,13 @@ public class CategoriaCaixaDAO {
 
 		String dml = "delete from categoria_caixa where id_categoriacaixa = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+			
+			stmt.setInt(1, id);
+			
+			stmt.executeUpdate();
 
-		stmt.setInt(1, id);
-
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 

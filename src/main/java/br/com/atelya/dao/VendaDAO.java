@@ -24,17 +24,17 @@ public class VendaDAO {
 
 		String dml = "insert into venda (cliente, usuario, data_venda, valor_venda, status_venda) values (?, ?, ?, ?, ?)";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setInt(1, venda.getCliente().getId());
-		stmt.setInt(2, venda.getUsuario().getId());
-		stmt.setDate(3, venda.getData());
-		stmt.setBigDecimal(4, venda.getValor());
-		stmt.setString(5, venda.getStatus().getStatusVenda());
+			stmt.setInt(1, venda.getCliente().getId());
+			stmt.setInt(2, venda.getUsuario().getId());
+			stmt.setDate(3, venda.getData());
+			stmt.setBigDecimal(4, venda.getValor());
+			stmt.setString(5, venda.getStatus().getStatusVenda());
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -44,40 +44,39 @@ public class VendaDAO {
 
 		String dql = "select * from vw_select_venda";
 
-		PreparedStatement stmt = connection.prepareStatement(dql);
-		ResultSet rset = stmt.executeQuery();
+		try (PreparedStatement stmt = connection.prepareStatement(dql);
+				ResultSet rset = stmt.executeQuery();) {
 
-		while(rset.next()) {
-
-			Cliente cliente = new Cliente(
-					rset.getInt("id_cliente_venda"),
-					rset.getString("nome_cliente_venda"),
-					rset.getString("telefone_cliente_venda")
-					);
-
-			Usuario usuario = new Usuario(
-					rset.getInt("id_usuario_venda"),
-					rset.getString("nome_usuario_venda"),
-					rset.getString("email_usuario_venda"),
-					null,
-					rset.getString("papel_usuario_venda")
-					);
-
-			Venda venda = new Venda(
-					rset.getInt("id_venda"),
-					cliente,
-					usuario,
-					rset.getDate("data_venda"),
-					rset.getBigDecimal("valor_venda"),
-					StatusVenda.valueOf(rset.getString("status_venda"))
-					);
-
-			vendas.add(venda);
+			while(rset.next()) {
+	
+				Cliente cliente = new Cliente(
+						rset.getInt("id_cliente_venda"),
+						rset.getString("nome_cliente_venda"),
+						rset.getString("telefone_cliente_venda")
+						);
+	
+				Usuario usuario = new Usuario(
+						rset.getInt("id_usuario_venda"),
+						rset.getString("nome_usuario_venda"),
+						rset.getString("email_usuario_venda"),
+						null,
+						rset.getString("papel_usuario_venda")
+						);
+	
+				Venda venda = new Venda(
+						rset.getInt("id_venda"),
+						cliente,
+						usuario,
+						rset.getDate("data_venda"),
+						rset.getBigDecimal("valor_venda"),
+						StatusVenda.valueOf(rset.getString("status_venda"))
+						);
+	
+				vendas.add(venda);
+	
+			}
 
 		}
-
-		rset.close();
-		stmt.close();
 
 		return vendas;
 
@@ -87,18 +86,18 @@ public class VendaDAO {
 
 		String dml = "update venda set cliente = ?, usuario = ?, data_venda = ?, valor_venda = ?, status_venda = ? where id_venda = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setInt(1, venda.getCliente().getId());
-		stmt.setInt(2, venda.getUsuario().getId());
-		stmt.setDate(3, venda.getData());
-		stmt.setBigDecimal(4, venda.getValor());
-		stmt.setString(5, venda.getStatus().getStatusVenda());
-		stmt.setInt(6, venda.getId());
+			stmt.setInt(1, venda.getCliente().getId());
+			stmt.setInt(2, venda.getUsuario().getId());
+			stmt.setDate(3, venda.getData());
+			stmt.setBigDecimal(4, venda.getValor());
+			stmt.setString(5, venda.getStatus().getStatusVenda());
+			stmt.setInt(6, venda.getId());
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -106,13 +105,13 @@ public class VendaDAO {
 
 		String dml = "delete from venda where id_venda = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setInt(1, id);
+			stmt.setInt(1, id);
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 

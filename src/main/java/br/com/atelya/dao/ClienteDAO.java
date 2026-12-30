@@ -21,14 +21,14 @@ public class ClienteDAO {
 
 		String dml = "insert into cliente(nome_cliente, telefone_cliente) values (?, ?)";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setString(1, cliente.getNome());
-		stmt.setString(2, cliente.getTelefone());
+			stmt.setString(1, cliente.getNome());
+			stmt.setString(2, cliente.getTelefone());
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -38,22 +38,21 @@ public class ClienteDAO {
 
 		String dql = "select * from cliente";
 
-		PreparedStatement stmt = connection.prepareStatement(dql);
-		ResultSet rset = stmt.executeQuery();
+		try (PreparedStatement stmt = connection.prepareStatement(dql);
+				ResultSet rset = stmt.executeQuery();) {
 
-		while(rset.next()) {
-
-			Integer id = rset.getInt("id_cliente");
-			String nome = rset.getString("nome_cliente");
-			String telefone = rset.getString("telefone_cliente");
-			Cliente cliente = new Cliente(id, nome, telefone);
-
-			clientes.add(cliente);
+			while(rset.next()) {
+	
+				Integer id = rset.getInt("id_cliente");
+				String nome = rset.getString("nome_cliente");
+				String telefone = rset.getString("telefone_cliente");
+				Cliente cliente = new Cliente(id, nome, telefone);
+	
+				clientes.add(cliente);
+	
+			}
 
 		}
-
-		rset.close();
-		stmt.close();
 
 		return clientes;
 
@@ -63,15 +62,15 @@ public class ClienteDAO {
 
 		String dml = "update cliente set nome_cliente = ?, telefone_cliente = ? where id_cliente = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setString(1, cliente.getNome());
-		stmt.setString(2, cliente.getTelefone());
-		stmt.setInt(3, cliente.getId());
+			stmt.setString(1, cliente.getNome());
+			stmt.setString(2, cliente.getTelefone());
+			stmt.setInt(3, cliente.getId());
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -79,13 +78,13 @@ public class ClienteDAO {
 
 		String dml = "delete from cliente where id_cliente = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setInt(1, id);
+			stmt.setInt(1, id);
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 

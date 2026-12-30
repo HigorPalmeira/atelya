@@ -21,13 +21,13 @@ public class TipoMaterialDAO {
 
 		String dml = "insert into tipo_material (nome_tipomaterial) values (?)";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+	
+			stmt.setString(1, tipoMaterial.getNome());
+	
+			stmt.executeUpdate();
 
-		stmt.setString(1, tipoMaterial.getNome());
-
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -37,21 +37,20 @@ public class TipoMaterialDAO {
 
 		String dql = "select * from tipo_material";
 
-		PreparedStatement stmt = connection.prepareStatement(dql);
-		ResultSet rset = stmt.executeQuery();
+		try (PreparedStatement stmt = connection.prepareStatement(dql);
+				ResultSet rset = stmt.executeQuery();) {
 
-		while(rset.next()) {
-
-			Integer id = rset.getInt("id_tipomaterial");
-			String nome = rset.getString("nome_tipomaterial");
-			TipoMaterial tipoMaterial = new TipoMaterial(id, nome);
-
-			tiposMaterial.add(tipoMaterial);
+			while(rset.next()) {
+	
+				Integer id = rset.getInt("id_tipomaterial");
+				String nome = rset.getString("nome_tipomaterial");
+				TipoMaterial tipoMaterial = new TipoMaterial(id, nome);
+	
+				tiposMaterial.add(tipoMaterial);
+	
+			}
 
 		}
-
-		rset.close();
-		stmt.close();
 
 		return tiposMaterial;
 
@@ -61,14 +60,14 @@ public class TipoMaterialDAO {
 
 		String dml = "update tipo_material set nome_tipomaterial = ? where id_tipomaterial = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setString(1, tipoMaterial.getNome());
-		stmt.setInt(2, tipoMaterial.getId());
+			stmt.setString(1, tipoMaterial.getNome());
+			stmt.setInt(2, tipoMaterial.getId());
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -76,13 +75,13 @@ public class TipoMaterialDAO {
 
 		String dml = "delete from tipo_material where id_tipomaterial = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setInt(1, id);
+			stmt.setInt(1, id);
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 

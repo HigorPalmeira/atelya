@@ -22,15 +22,15 @@ public class CompraDAO {
 
 		String dml = "insert into compra (usuario, data_compra, valor_compra) values (?, ?, ?)";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setInt(1, compra.getUsuario().getId());
-		stmt.setDate(2, compra.getData());
-		stmt.setBigDecimal(3, compra.getValor());
+			stmt.setInt(1, compra.getUsuario().getId());
+			stmt.setDate(2, compra.getData());
+			stmt.setBigDecimal(3, compra.getValor());
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -40,32 +40,31 @@ public class CompraDAO {
 
 		String dql = "select * from vw_select_compra";
 
-		PreparedStatement stmt = connection.prepareStatement(dql);
-		ResultSet rset = stmt.executeQuery();
+		try (PreparedStatement stmt = connection.prepareStatement(dql);
+				ResultSet rset = stmt.executeQuery();) {
 
-		while(rset.next()) {
-
-			Usuario usuario = new Usuario(
-					rset.getInt("id_usuario_compra"),
-					rset.getString("nome_usuario_compra"),
-					rset.getString("email_usuario_compra"),
-					rset.getString("senha_usuario_compra"),
-					rset.getString("papel_usuario_compra")
-					);
-
-			Compra compra = new Compra(
-					rset.getInt("id_compra"),
-					usuario,
-					rset.getDate("data_compra"),
-					rset.getBigDecimal("valor_compra")
-					);
-
-			compras.add(compra);
+			while(rset.next()) {
+	
+				Usuario usuario = new Usuario(
+						rset.getInt("id_usuario_compra"),
+						rset.getString("nome_usuario_compra"),
+						rset.getString("email_usuario_compra"),
+						rset.getString("senha_usuario_compra"),
+						rset.getString("papel_usuario_compra")
+						);
+	
+				Compra compra = new Compra(
+						rset.getInt("id_compra"),
+						usuario,
+						rset.getDate("data_compra"),
+						rset.getBigDecimal("valor_compra")
+						);
+	
+				compras.add(compra);
+	
+			}
 
 		}
-
-		rset.close();
-		stmt.close();
 
 		return compras;
 
@@ -75,16 +74,16 @@ public class CompraDAO {
 
 		String dml = "update compra set usuario = ?, data_compra = ?, valor_compra = ? where id_compra = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setInt(1, compra.getUsuario().getId());
-		stmt.setDate(2, compra.getData());
-		stmt.setBigDecimal(3, compra.getValor());
-		stmt.setInt(4, compra.getId());
+			stmt.setInt(1, compra.getUsuario().getId());
+			stmt.setDate(2, compra.getData());
+			stmt.setBigDecimal(3, compra.getValor());
+			stmt.setInt(4, compra.getId());
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -92,13 +91,13 @@ public class CompraDAO {
 
 		String dml = "delete from compra where id_compra = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setInt(1, id);
+			stmt.setInt(1, id);
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 

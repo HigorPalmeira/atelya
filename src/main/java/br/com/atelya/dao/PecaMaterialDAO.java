@@ -20,15 +20,15 @@ public class PecaMaterialDAO {
 
 		String dml = "insert into peca_material (material, producao, quantidade_pecamaterial) values (?, ?, ?)";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+	
+			stmt.setInt(1, pecaMaterial.getMaterial().getId());
+			stmt.setInt(2, pecaMaterial.getProducao().getId());
+			stmt.setInt(3, pecaMaterial.getQuantidade());
+	
+			stmt.executeUpdate();
 
-		stmt.setInt(1, pecaMaterial.getMaterial().getId());
-		stmt.setInt(2, pecaMaterial.getProducao().getId());
-		stmt.setInt(3, pecaMaterial.getQuantidade());
-
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -36,15 +36,15 @@ public class PecaMaterialDAO {
 
 		String dml = "update peca_material set quantidade_pecamaterial = ? where material = ? and producao = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+	
+			stmt.setInt(1, pecaMaterial.getQuantidade());
+			stmt.setInt(2, pecaMaterial.getMaterial().getId());
+			stmt.setInt(3, pecaMaterial.getProducao().getId());
+	
+			stmt.executeUpdate();
 
-		stmt.setInt(1, pecaMaterial.getQuantidade());
-		stmt.setInt(2, pecaMaterial.getMaterial().getId());
-		stmt.setInt(3, pecaMaterial.getProducao().getId());
-
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -52,14 +52,14 @@ public class PecaMaterialDAO {
 
 		String dml = "delete from peca_material where material = ? and producao = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+	
+			stmt.setInt(1, material.getId());
+			stmt.setInt(2, producao.getId());
+	
+			stmt.executeUpdate();
 
-		stmt.setInt(1, material.getId());
-		stmt.setInt(2, producao.getId());
-
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
