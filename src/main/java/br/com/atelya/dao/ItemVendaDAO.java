@@ -1,5 +1,6 @@
 package br.com.atelya.dao;
 
+import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -7,11 +8,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import br.com.atelya.model.Cliente;
 import br.com.atelya.model.ItemVenda;
-import br.com.atelya.model.Peca;
 import br.com.atelya.model.Producao;
-import br.com.atelya.model.Usuario;
 import br.com.atelya.model.Venda;
 import br.com.atelya.model.enums.StatusProducao;
 import br.com.atelya.model.enums.StatusVenda;
@@ -45,31 +43,15 @@ public class ItemVendaDAO {
 
 		List<ItemVenda> itensVenda = new ArrayList<>();
 
-		String dql = "select * from vw_select_itemvenda";
+		String dql = "select * from vw_itemvenda";
 
 		try (PreparedStatement stmt = connection.prepareStatement(dql);
 				ResultSet rset = stmt.executeQuery();) {
 
 			while(rset.next()) {
 	
-				Usuario usuarioProducao = new Usuario(
-						rset.getInt("id_usuario_producao_itemvenda"),
-						rset.getString("nome_usuario_producao_itemvenda"),
-						rset.getString("email_usuario_producao_itemvenda"),
-						rset.getString("senha_usuario_producao_itemvenda"),
-						rset.getString("papel_usuario_producao_itemvenda")
-						);
-	
-				Peca pecaProducao = new Peca(
-						rset.getInt("id_peca_producao_itemvenda"),
-						rset.getString("nome_peca_producao_itemvenda"),
-						rset.getString("descricao_peca_producao_itemvenda")
-						);
-	
 				Producao producao = new Producao(
 						rset.getInt("id_producao_itemvenda"),
-						pecaProducao,
-						usuarioProducao,
 						rset.getInt("tempo_gasto_producao_itemvenda"),
 						rset.getBigDecimal("peso_final_producao_itemvenda"),
 						rset.getDate("data_producao_itemvenda"),
@@ -77,24 +59,8 @@ public class ItemVendaDAO {
 						rset.getString("tamanho_producao_itemvenda")
 						);
 	
-				Usuario usuarioVenda = new Usuario(
-						rset.getInt("id_usuario_venda_itemvenda"),
-						rset.getString("nome_usuario_venda_itemvenda"),
-						rset.getString("email_usuario_venda_itemvenda"),
-						rset.getString("senha_usuario_venda_itemvenda"),
-						rset.getString("papel_usuario_venda_itemvenda")
-						);
-	
-				Cliente clienteVenda = new Cliente(
-						rset.getInt("id_cliente_venda_itemvenda"),
-						rset.getString("nome_cliente_venda_itemvenda"),
-						rset.getString("telefone_cliente_venda_itemvenda")
-						);
-	
 				Venda venda = new Venda(
 						rset.getInt("id_venda_itemvenda"),
-						clienteVenda,
-						usuarioVenda,
 						rset.getDate("data_venda_itemvenda"),
 						rset.getBigDecimal("valor_venda_itemvenda"),
 						StatusVenda.valueOf(rset.getString("status_venda_itemvenda"))
@@ -116,6 +82,53 @@ public class ItemVendaDAO {
 		return itensVenda;
 
 	}
+	
+	public ItemVenda buscarItemVendaPorProducaoEVenda(Integer idProducao, Integer idVenda) throws SQLException {
+		
+		ItemVenda itemVenda = null;
+		
+		String dql = "select * from vw_itemvenda where id_producao = ? and id_venda = ?";
+		
+		try (PreparedStatement stmt = connection.prepareStatement(dql)) {
+			
+			stmt.setInt(1, idProducao);
+			stmt.setInt(2, idVenda);
+			
+			try (ResultSet rset = stmt.executeQuery()) {
+				
+				if (rset.next()) {
+					
+					Producao producao = new Producao(
+							rset.getInt("id_producao_itemvenda"),
+							rset.getInt("tempo_gasto_producao_itemvenda"),
+							rset.getBigDecimal("peso_final_producao_itemvenda"),
+							rset.getDate("data_producao_itemvenda"),
+							StatusProducao.valueOf(rset.getString("status_producao_itemvenda")),
+							rset.getString("tamanho_producao_itemvenda")
+							);
+		
+					Venda venda = new Venda(
+							rset.getInt("id_venda_itemvenda"),
+							rset.getDate("data_venda_itemvenda"),
+							rset.getBigDecimal("valor_venda_itemvenda"),
+							StatusVenda.valueOf(rset.getString("status_venda_itemvenda"))
+							);
+		
+					itemVenda = new ItemVenda(
+							venda,
+							producao,
+							rset.getInt("quantidade_itemvenda"),
+							rset.getBigDecimal("valor_unitario_itemvenda")
+							);
+					
+				}
+				
+			}
+		}
+		
+		return itemVenda;
+		
+	}
 
 	public void atualizarItemVenda(ItemVenda itemVenda) throws SQLException {
 
@@ -136,14 +149,14 @@ public class ItemVendaDAO {
 
 	public void excluirItemVenda(Venda venda, Producao producao) throws SQLException {
 
-		String dml = "delete from item_venda where venda = ? and producao = ?";
+		String dml = "{call sp_excluir_itemvenda(?, ?)}";
 
-		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+		try (CallableStatement stmt = connection.prepareCall(dml)) {
 	
 			stmt.setInt(1, venda.getId());
 			stmt.setInt(2, producao.getId());
 	
-			stmt.executeUpdate();
+			stmt.execute();
 
 		}
 
