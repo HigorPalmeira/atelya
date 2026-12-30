@@ -55,18 +55,26 @@ public class CaixaDAO {
 	
 			while(rset.next()) {
 	
-				Compra compra = new Compra(
-						rset.getInt("id_compra"),
-						rset.getDate("data_compra"),
-						rset.getBigDecimal("valor_compra")
-						);
+				Compra compra = null;
+				Integer idCompra = rset.getInt("id_compra");
+				if (idCompra != -1) {
+					compra = new Compra(
+							idCompra,
+							rset.getDate("data_compra"),
+							rset.getBigDecimal("valor_compra")
+							);					
+				}
 				
-				Venda venda = new Venda(
-						rset.getInt("id_venda"),
-						rset.getDate("data_venda"),
-						rset.getBigDecimal("valor_venda"),
-						StatusVenda.valueOf(rset.getString("status_venda"))
-						);
+				Venda venda = null;
+				Integer idVenda = rset.getInt("id_venda");
+				if (idVenda != -1) {
+					venda = new Venda(
+							idVenda,
+							rset.getDate("data_venda"),
+							rset.getBigDecimal("valor_venda"),
+							StatusVenda.valueOf(rset.getString("status_venda"))
+							);
+				}
 	
 				CategoriaCaixa categoriaCaixa = new CategoriaCaixa(
 						rset.getInt("id_categoriacaixa"),
@@ -92,6 +100,67 @@ public class CaixaDAO {
 		return caixas;
 
 	}
+	
+	public Caixa buscarCaixaPorId(Integer id) throws SQLException {
+		
+		Caixa caixa = null;
+		
+		String dql = "select * from vw_caixa where id_caixa = ?";
+		
+		try (PreparedStatement stmt = connection.prepareStatement(dql)) {
+			
+			stmt.setInt(1, id);
+			
+			try (ResultSet rset = stmt.executeQuery()) {
+				
+				if (rset.next()) {
+					
+					Compra compra = null;
+					Integer idCompra = rset.getInt("id_compra");
+					if (idCompra != -1) {
+						compra = new Compra(
+								idCompra,
+								rset.getDate("data_compra"),
+								rset.getBigDecimal("valor_compra")
+								);					
+					}
+					
+					Venda venda = null;
+					Integer idVenda = rset.getInt("id_venda");
+					if (idVenda != -1) {
+						venda = new Venda(
+								idVenda,
+								rset.getDate("data_venda"),
+								rset.getBigDecimal("valor_venda"),
+								StatusVenda.valueOf(rset.getString("status_venda"))
+								);
+					}
+		
+					CategoriaCaixa categoriaCaixa = new CategoriaCaixa(
+							rset.getInt("id_categoriacaixa"),
+							rset.getString("nome_categoriacaixa")
+							);
+		
+					caixa = new Caixa(
+							rset.getInt("id_caixa"),
+							categoriaCaixa,
+							compra,
+							venda,
+							TipoCaixa.valueOf(rset.getString("tipo_caixa")),
+							StatusCaixa.valueOf(rset.getString("status_caixa")),
+							rset.getBigDecimal("valor_caixa"),
+							rset.getDate("data_caixa")
+							);
+					
+				}
+				
+			}
+			
+		}
+		
+		return caixa;
+		
+	}
 
 	public void atualizarCaixa(Caixa caixa) throws SQLException {
 
@@ -116,7 +185,7 @@ public class CaixaDAO {
 
 	public void excluirCaixa(Integer id) throws SQLException {
 
-		String dml = "delete from caixa where id_caixa = ?";
+		String dml = "update caixa set status_caixa = 'CANCELADO' where id_caixa = ?;";
 
 		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
