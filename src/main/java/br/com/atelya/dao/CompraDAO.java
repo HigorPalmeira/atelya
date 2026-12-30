@@ -1,5 +1,6 @@
 package br.com.atelya.dao;
 
+import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -38,20 +39,23 @@ public class CompraDAO {
 
 		List<Compra> compras = new ArrayList<>();
 
-		String dql = "select * from vw_select_compra";
+		String dql = "select * from vw_compra";
 
 		try (PreparedStatement stmt = connection.prepareStatement(dql);
 				ResultSet rset = stmt.executeQuery();) {
 
 			while(rset.next()) {
 	
-				Usuario usuario = new Usuario(
-						rset.getInt("id_usuario_compra"),
-						rset.getString("nome_usuario_compra"),
-						rset.getString("email_usuario_compra"),
-						rset.getString("senha_usuario_compra"),
-						rset.getString("papel_usuario_compra")
-						);
+				Usuario usuario = null;
+				Integer idUsuario = rset.getInt("id_usuario_compra");
+				if (idUsuario != -1) {
+					usuario = new Usuario(
+							idUsuario,
+							rset.getString("nome_usuario_compra"),
+							rset.getString("email_usuario_compra"),
+							rset.getString("papel_usuario_compra")
+							);					
+				}
 	
 				Compra compra = new Compra(
 						rset.getInt("id_compra"),
@@ -68,6 +72,48 @@ public class CompraDAO {
 
 		return compras;
 
+	}
+	
+	public Compra buscarCompraPorId(Integer id) throws SQLException {
+		
+		Compra compra = null;
+		
+		String dql = "select * from vw_compra where id_compra = ?";
+		
+		try (PreparedStatement stmt = connection.prepareStatement(dql)) {
+			
+			stmt.setInt(1, id);
+			
+			try (ResultSet rset = stmt.executeQuery()) {
+				
+				if (rset.next()) {
+					
+					Usuario usuario = null;
+					Integer idUsuario = rset.getInt("id_usuario_compra");
+					if (idUsuario != -1) {
+						usuario = new Usuario(
+								idUsuario,
+								rset.getString("nome_usuario_compra"),
+								rset.getString("email_usuario_compra"),
+								rset.getString("papel_usuario_compra")
+								);					
+					}
+		
+					compra = new Compra(
+							rset.getInt("id_compra"),
+							usuario,
+							rset.getDate("data_compra"),
+							rset.getBigDecimal("valor_compra")
+							);
+					
+				}
+				
+			}
+			
+		}
+		
+		return compra;
+		
 	}
 
 	public void atualizarCompra(Compra compra) throws SQLException {
@@ -89,13 +135,13 @@ public class CompraDAO {
 
 	public void excluirCompra(Integer id) throws SQLException {
 
-		String dml = "delete from compra where id_compra = ?";
+		String dml = "{call sp_excluir_compra(?)}";
 
-		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+		try (CallableStatement stmt = connection.prepareCall(dml)) {
 
 			stmt.setInt(1, id);
 	
-			stmt.executeUpdate();
+			stmt.execute();
 
 		}
 
