@@ -1,5 +1,6 @@
 package br.com.atelya.dao;
 
+import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -35,7 +36,7 @@ public class CorDAO {
 
 		List<Cor> cores = new ArrayList<>();
 
-		String dql = "select * from cor";
+		String dql = "select * from vw_cor";
 
 		try (PreparedStatement stmt = connection.prepareStatement(dql);
 				ResultSet rset = stmt.executeQuery();) {
@@ -55,6 +56,35 @@ public class CorDAO {
 		return cores;
 
 	}
+	
+	public Cor buscarCorPorId(Integer id) throws SQLException {
+		
+		Cor cor = null;
+		
+		String dql = "select * from vw_cor where id_cor = ?";
+		
+		try (PreparedStatement stmt = connection.prepareStatement(dql)) {
+			
+			stmt.setInt(1, id);
+			
+			try (ResultSet rset = stmt.executeQuery()) {
+				
+				if (rset.next()) {
+					
+					cor = new Cor(
+							rset.getInt("id_cor"),
+							rset.getString("nome_cor")
+							);
+					
+				}
+				
+			}
+			
+		}
+		
+		return cor;
+		
+	}
 
 	public void atualizarCor(Cor cor) throws SQLException {
 
@@ -73,13 +103,13 @@ public class CorDAO {
 
 	public void excluirCor(Integer id) throws SQLException {
 
-		String dml = "delete from cor where id_cor = ?";
+		String dml = "{call sp_excluir_cor(?)}";
 
-		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+		try (CallableStatement stmt = connection.prepareCall(dml)) {
 	
 			stmt.setInt(1, id);
 	
-			stmt.executeUpdate();
+			stmt.execute();
 			
 		}
 
