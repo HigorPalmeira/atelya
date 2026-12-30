@@ -18,6 +18,12 @@ public class Compra {
 		this.data = data;
 		this.valor = valor;
 	}
+	
+	public Compra(Integer id, Date data, BigDecimal valor) {
+		this.id = id;
+		this.data = data;
+		this.valor = valor;
+	}
 
 	public Compra(Usuario usuario, Date data, BigDecimal valor) {
 		this.usuario = usuario;
@@ -29,6 +35,7 @@ public class Compra {
 		this.data = data;
 		this.valor = valor;
 	}
+
 
 	public Integer getId() {
 		return id;

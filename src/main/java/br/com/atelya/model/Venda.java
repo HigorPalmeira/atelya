@@ -24,6 +24,13 @@ public class Venda {
 		this.valor = valor;
 		this.status = status;
 	}
+	
+	public Venda(Integer id, Date data, BigDecimal valor, StatusVenda status) {
+		this.id = id;
+		this.data = data;
+		this.valor = valor;
+		this.status = status;
+	}
 
 	public Venda(Cliente cliente, Usuario usuario, Date data, BigDecimal valor, StatusVenda status) {
 		this.cliente = cliente;
@@ -39,6 +46,7 @@ public class Venda {
 		this.valor = valor;
 		this.status = status;
 	}
+
 
 	public Integer getId() {
 		return id;
