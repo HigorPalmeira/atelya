@@ -55,6 +55,35 @@ public class CategoriaCaixaDAO {
 		return categoriasCaixa;
 
 	}
+	
+	public CategoriaCaixa buscarCategoriaCaixaPorId(Integer id) throws SQLException {
+		
+		CategoriaCaixa categoriaCaixa = null;
+		
+		String dql = "select * from categoria_caixa where id_categoriacaixa = ?";
+		
+		try (PreparedStatement stmt = connection.prepareStatement(dql)) {
+			
+			stmt.setInt(1, id);
+			
+			try (ResultSet rset = stmt.executeQuery()) {
+				
+				if (rset.next()) {
+					
+					categoriaCaixa = new CategoriaCaixa(
+							rset.getInt("id_categoriacaixa"),
+							rset.getString("nome_categoriacaixa")
+							);
+					
+				}
+				
+			}
+			
+		}
+		
+		return categoriaCaixa;
+		
+	}
 
 	public void atualizarCategoriaCaixa(CategoriaCaixa categoriaCaixa) throws SQLException {
 
@@ -73,7 +102,7 @@ public class CategoriaCaixaDAO {
 
 	public void excluirCategoriaCaixa(Integer id) throws SQLException {
 
-		String dml = "delete from categoria_caixa where id_categoriacaixa = ?";
+		String dml = "update categoria_caixa set ativo_categoriacaixa = 0 where id_categoriacaixa = ?";
 
 		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 			
