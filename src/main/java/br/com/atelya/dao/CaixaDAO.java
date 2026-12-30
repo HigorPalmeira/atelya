@@ -9,9 +9,7 @@ import java.util.List;
 
 import br.com.atelya.model.Caixa;
 import br.com.atelya.model.CategoriaCaixa;
-import br.com.atelya.model.Cliente;
 import br.com.atelya.model.Compra;
-import br.com.atelya.model.Usuario;
 import br.com.atelya.model.Venda;
 import br.com.atelya.model.enums.StatusCaixa;
 import br.com.atelya.model.enums.StatusVenda;
@@ -50,46 +48,21 @@ public class CaixaDAO {
 
 		List<Caixa> caixas = new ArrayList<>();
 
-		String dql = "select * from vw_select_caixa";
+		String dql = "select * from vw_caixa";
 
 		try (PreparedStatement stmt = connection.prepareStatement(dql);
 				ResultSet rset = stmt.executeQuery();) {
 	
 			while(rset.next()) {
 	
-				Usuario usuarioCompra = new Usuario(
-						rset.getInt("id_usuario_compra"),
-						rset.getString("nome_usuario_compra"),
-						rset.getString("email_usuario_compra"),
-						rset.getString("senha_usuario_compra"),
-						rset.getString("papel_usuario_compra")
-						);
-	
 				Compra compra = new Compra(
 						rset.getInt("id_compra"),
-						usuarioCompra,
 						rset.getDate("data_compra"),
 						rset.getBigDecimal("valor_compra")
 						);
-	
-				Usuario usuarioVenda = new Usuario(
-						rset.getInt("id_usuario_venda"),
-						rset.getString("nome_usuario_venda"),
-						rset.getString("email_usuario_venda"),
-						rset.getString("senha_usuario_venda"),
-						rset.getString("papel_usuario_venda")
-						);
-	
-				Cliente clienteVenda = new Cliente(
-						rset.getInt("id_cliente_venda"),
-						rset.getString("nome_cliente_venda"),
-						rset.getString("telefone_cliente_venda")
-						);
-	
+				
 				Venda venda = new Venda(
 						rset.getInt("id_venda"),
-						clienteVenda,
-						usuarioVenda,
 						rset.getDate("data_venda"),
 						rset.getBigDecimal("valor_venda"),
 						StatusVenda.valueOf(rset.getString("status_venda"))
