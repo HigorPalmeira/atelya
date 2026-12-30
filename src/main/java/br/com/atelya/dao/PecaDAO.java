@@ -21,14 +21,14 @@ public class PecaDAO {
 
 		String dml = "insert into peca (nome_peca, descricao_peca) values (?, ?)";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+	
+			stmt.setString(1, peca.getNome());
+			stmt.setString(2, peca.getDescricao());
+	
+			stmt.executeUpdate();
 
-		stmt.setString(1, peca.getNome());
-		stmt.setString(2, peca.getDescricao());
-
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -38,22 +38,21 @@ public class PecaDAO {
 
 		String dql = "select * from peca";
 
-		PreparedStatement stmt = connection.prepareStatement(dql);
-		ResultSet rset = stmt.executeQuery();
+		try (PreparedStatement stmt = connection.prepareStatement(dql);
+				ResultSet rset = stmt.executeQuery();) {
 
-		while(rset.next()) {
-
-			Integer id = rset.getInt("id_peca");
-			String nome = rset.getString("nome_peca");
-			String descricao = rset.getString("descricao_peca");
-			Peca peca = new Peca(id, nome, descricao);
-
-			pecas.add(peca);
+			while(rset.next()) {
+	
+				Integer id = rset.getInt("id_peca");
+				String nome = rset.getString("nome_peca");
+				String descricao = rset.getString("descricao_peca");
+				Peca peca = new Peca(id, nome, descricao);
+	
+				pecas.add(peca);
+	
+			}
 
 		}
-
-		rset.close();
-		stmt.close();
 
 		return pecas;
 
@@ -63,15 +62,15 @@ public class PecaDAO {
 
 		String dml = "update peca set nome_peca = ?, descricao_peca = ? where id_peca = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setString(1, peca.getNome());
-		stmt.setString(2, peca.getDescricao());
-		stmt.setInt(3, peca.getId());
+			stmt.setString(1, peca.getNome());
+			stmt.setString(2, peca.getDescricao());
+			stmt.setInt(3, peca.getId());
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -79,13 +78,13 @@ public class PecaDAO {
 
 		String dml = "delete from peca where id_peca = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+	
+			stmt.setInt(1, id);
+	
+			stmt.executeUpdate();
 
-		stmt.setInt(1, id);
-
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 

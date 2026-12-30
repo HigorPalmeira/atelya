@@ -21,16 +21,16 @@ public class UsuarioDAO {
 
 		String dml = "insert into usuario (nome_usuario, email_usuario, senha_usuario, papel_usuario) values (?, ?, ?, ?)";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+	
+			stmt.setString(1, usuario.getNome());
+			stmt.setString(2, usuario.getEmail());
+			stmt.setString(3, usuario.getSenha());
+			stmt.setString(4, usuario.getPapel());
+	
+			stmt.executeUpdate();
 
-		stmt.setString(1, usuario.getNome());
-		stmt.setString(2, usuario.getEmail());
-		stmt.setString(3, usuario.getSenha());
-		stmt.setString(4, usuario.getPapel());
-
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -40,23 +40,22 @@ public class UsuarioDAO {
 
 		String dql = "select * from vw_usuario";
 
-		PreparedStatement stmt = connection.prepareStatement(dql);
-		ResultSet rset = stmt.executeQuery();
+		try (PreparedStatement stmt = connection.prepareStatement(dql);
+				ResultSet rset = stmt.executeQuery();) {
 
-		while(rset.next()) {
-
-			Integer id = rset.getInt("id_usuario");
-			String nome = rset.getString("nome_usuario");
-			String email = rset.getString("email_usuario");
-			String papel = rset.getString("papel_usuario");
-			Usuario usuario = new Usuario(id, nome, email, papel);
-
-			usuarios.add(usuario);
+			while(rset.next()) {
+	
+				Integer id = rset.getInt("id_usuario");
+				String nome = rset.getString("nome_usuario");
+				String email = rset.getString("email_usuario");
+				String papel = rset.getString("papel_usuario");
+				Usuario usuario = new Usuario(id, nome, email, papel);
+	
+				usuarios.add(usuario);
+	
+			}
 
 		}
-
-		rset.close();
-		stmt.close();
 
 		return usuarios;
 
@@ -66,17 +65,17 @@ public class UsuarioDAO {
 
 		String dml = "update usuario set nome_usuario = ?, email_usuario = ?, senha_usuario = ?, papel_usuario = ? where id_usuario = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setString(1, usuario.getNome());
-		stmt.setString(2, usuario.getEmail());
-		stmt.setString(3, usuario.getSenha());
-		stmt.setString(4, usuario.getPapel());
-		stmt.setInt(5, usuario.getId());
+			stmt.setString(1, usuario.getNome());
+			stmt.setString(2, usuario.getEmail());
+			stmt.setString(3, usuario.getSenha());
+			stmt.setString(4, usuario.getPapel());
+			stmt.setInt(5, usuario.getId());
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -84,13 +83,13 @@ public class UsuarioDAO {
 
 		String dml = "delete from usuario where id_usuario = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setInt(1, id);
+			stmt.setInt(1, id);
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 

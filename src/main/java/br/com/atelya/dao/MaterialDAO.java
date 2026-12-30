@@ -23,19 +23,19 @@ public class MaterialDAO {
 
 		String dml = "insert into material (tipo_material, cor, nome_material, descricao_material, quantidade_material, unidade_medida_material, valor_material) values (?, ?, ?, ?, ?, ?, ?)";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setInt(1, material.getTipoMaterial().getId());
-		stmt.setInt(2, material.getCor().getId());
-		stmt.setString(3, material.getNome());
-		stmt.setString(4, material.getDescricao());
-		stmt.setInt(5, material.getQuantidade());
-		stmt.setString(6, material.getUnidadeMedida());
-		stmt.setBigDecimal(7, material.getValor());
+			stmt.setInt(1, material.getTipoMaterial().getId());
+			stmt.setInt(2, material.getCor().getId());
+			stmt.setString(3, material.getNome());
+			stmt.setString(4, material.getDescricao());
+			stmt.setInt(5, material.getQuantidade());
+			stmt.setString(6, material.getUnidadeMedida());
+			stmt.setBigDecimal(7, material.getValor());
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -45,38 +45,37 @@ public class MaterialDAO {
 
 		String dql = "select * from vw_select_material";
 
-		PreparedStatement stmt = connection.prepareStatement(dql);
-		ResultSet rset = stmt.executeQuery();
+		try (PreparedStatement stmt = connection.prepareStatement(dql);
+				ResultSet rset = stmt.executeQuery();) {
 
-		while(rset.next()) {
-
-			Cor cor = new Cor(
-					rset.getInt("id_cor_material"),
-					rset.getString("nome_cor_material")
-					);
-
-			TipoMaterial tipoMaterial = new TipoMaterial(
-					rset.getInt("id_tipomaterial_material"),
-					rset.getString("nome_tipomaterial_material")
-					);
-
-			Material material = new Material(
-					rset.getInt("id_material"),
-					tipoMaterial,
-					cor,
-					rset.getString("nome_material"),
-					rset.getString("descricao_material"),
-					rset.getInt("quantidade_material"),
-					rset.getString("unidade_medida_material"),
-					rset.getBigDecimal("valor_material")
-					);
-
-			materiais.add(material);
+			while(rset.next()) {
+	
+				Cor cor = new Cor(
+						rset.getInt("id_cor_material"),
+						rset.getString("nome_cor_material")
+						);
+	
+				TipoMaterial tipoMaterial = new TipoMaterial(
+						rset.getInt("id_tipomaterial_material"),
+						rset.getString("nome_tipomaterial_material")
+						);
+	
+				Material material = new Material(
+						rset.getInt("id_material"),
+						tipoMaterial,
+						cor,
+						rset.getString("nome_material"),
+						rset.getString("descricao_material"),
+						rset.getInt("quantidade_material"),
+						rset.getString("unidade_medida_material"),
+						rset.getBigDecimal("valor_material")
+						);
+	
+				materiais.add(material);
+	
+			}
 
 		}
-
-		rset.close();
-		stmt.close();
 
 		return materiais;
 
@@ -86,20 +85,20 @@ public class MaterialDAO {
 
 		String dml = "update material set tipo_material = ?, cor = ?, nome_material = ?, descricao_material = ?, quantidade_material = ?, unidade_medida_material = ?, valor_material = ? where id_material = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setInt(1, material.getTipoMaterial().getId());
-		stmt.setInt(2, material.getCor().getId());
-		stmt.setString(3, material.getNome());
-		stmt.setString(4, material.getDescricao());
-		stmt.setInt(5, material.getQuantidade());
-		stmt.setString(6, material.getUnidadeMedida());
-		stmt.setBigDecimal(7, material.getValor());
-		stmt.setInt(8, material.getId());
+			stmt.setInt(1, material.getTipoMaterial().getId());
+			stmt.setInt(2, material.getCor().getId());
+			stmt.setString(3, material.getNome());
+			stmt.setString(4, material.getDescricao());
+			stmt.setInt(5, material.getQuantidade());
+			stmt.setString(6, material.getUnidadeMedida());
+			stmt.setBigDecimal(7, material.getValor());
+			stmt.setInt(8, material.getId());
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -107,13 +106,13 @@ public class MaterialDAO {
 
 		String dml = "delete from material where id_material = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setInt(1, id);
+			stmt.setInt(1, id);
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 

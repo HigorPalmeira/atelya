@@ -21,13 +21,13 @@ public class CorDAO {
 
 		String dml = "insert into cor (nome_cor) values (?)";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setString(1, cor.getNome());
+			stmt.setString(1, cor.getNome());
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -37,21 +37,20 @@ public class CorDAO {
 
 		String dql = "select * from cor";
 
-		PreparedStatement stmt = connection.prepareStatement(dql);
-		ResultSet rset = stmt.executeQuery();
+		try (PreparedStatement stmt = connection.prepareStatement(dql);
+				ResultSet rset = stmt.executeQuery();) {
 
-		while(rset.next()) {
-
-			Integer id = rset.getInt("id_cor");
-			String nome = rset.getString("nome_cor");
-			Cor cor = new Cor(id, nome);
-
-			cores.add(cor);
+			while(rset.next()) {
+		
+				Integer id = rset.getInt("id_cor");
+				String nome = rset.getString("nome_cor");
+				Cor cor = new Cor(id, nome);
+		
+				cores.add(cor);
+		
+			}
 
 		}
-
-		rset.close();
-		stmt.close();
 
 		return cores;
 
@@ -61,13 +60,14 @@ public class CorDAO {
 
 		String dml = "update cor set nome_cor = ? where id_cor = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setString(1, cor.getNome());
-		stmt.setInt(2, cor.getId());
-
-		stmt.executeUpdate();
-		stmt.close();
+			stmt.setString(1, cor.getNome());
+			stmt.setInt(2, cor.getId());
+	
+			stmt.executeUpdate();
+			
+		}
 
 	}
 
@@ -75,12 +75,13 @@ public class CorDAO {
 
 		String dml = "delete from cor where id_cor = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
-
-		stmt.setInt(1, id);
-
-		stmt.executeUpdate();
-		stmt.close();
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+	
+			stmt.setInt(1, id);
+	
+			stmt.executeUpdate();
+			
+		}
 
 	}
 

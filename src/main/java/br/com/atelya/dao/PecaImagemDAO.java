@@ -22,15 +22,15 @@ public class PecaImagemDAO {
 
 		String dml = "insert into peca_imagem (peca, url_pecaimagem, tipo_imagem_pecaimagem) values (?, ?, ?)";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 
-		stmt.setInt(1, pecaImagem.getPeca().getId());
-		stmt.setString(2, pecaImagem.getUrl());
-		stmt.setString(3, pecaImagem.getTipoImagem());
+			stmt.setInt(1, pecaImagem.getPeca().getId());
+			stmt.setString(2, pecaImagem.getUrl());
+			stmt.setString(3, pecaImagem.getTipoImagem());
+	
+			stmt.executeUpdate();
 
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -40,30 +40,29 @@ public class PecaImagemDAO {
 
 		String dql = "select * from vw_select_pecaimagem";
 
-		PreparedStatement stmt = connection.prepareStatement(dql);
-		ResultSet rset = stmt.executeQuery();
+		try (PreparedStatement stmt = connection.prepareStatement(dql);
+				ResultSet rset = stmt.executeQuery();) {
 
-		while(rset.next()) {
-
-			Peca peca = new Peca(
-					rset.getInt("id_peca_pecaimagem"),
-					rset.getString("nome_peca_pecaimagem"),
-					rset.getString("descricao_peca_pecaimagem")
-					);
-
-			PecaImagem pecaImagem = new PecaImagem(
-					rset.getInt("id_pecaimagem"),
-					peca,
-					rset.getString("url_pecaimagem"),
-					rset.getString("tipo_imagem_pecaimagem")
-					);
-
-			pecasImagem.add(pecaImagem);
+			while(rset.next()) {
+	
+				Peca peca = new Peca(
+						rset.getInt("id_peca_pecaimagem"),
+						rset.getString("nome_peca_pecaimagem"),
+						rset.getString("descricao_peca_pecaimagem")
+						);
+	
+				PecaImagem pecaImagem = new PecaImagem(
+						rset.getInt("id_pecaimagem"),
+						peca,
+						rset.getString("url_pecaimagem"),
+						rset.getString("tipo_imagem_pecaimagem")
+						);
+	
+				pecasImagem.add(pecaImagem);
+	
+			}
 
 		}
-
-		rset.close();
-		stmt.close();
 
 		return pecasImagem;
 
@@ -73,16 +72,16 @@ public class PecaImagemDAO {
 
 		String dml = "update peca_imagem set peca = ?, url_pecaimagem = ?, tipo_imagem_pecaimagem = ? where id_pecaimagem = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+	
+			stmt.setInt(1, pecaImagem.getPeca().getId());
+			stmt.setString(2, pecaImagem.getUrl());
+			stmt.setString(3, pecaImagem.getTipoImagem());
+			stmt.setInt(4, pecaImagem.getId());
+	
+			stmt.executeUpdate();
 
-		stmt.setInt(1, pecaImagem.getPeca().getId());
-		stmt.setString(2, pecaImagem.getUrl());
-		stmt.setString(3, pecaImagem.getTipoImagem());
-		stmt.setInt(4, pecaImagem.getId());
-
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
@@ -90,13 +89,13 @@ public class PecaImagemDAO {
 
 		String dml = "delete from peca_imagem where id_pecaimagem = ?";
 
-		PreparedStatement stmt = connection.prepareStatement(dml);
+		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+	
+			stmt.setInt(1, id);
+	
+			stmt.executeUpdate();
 
-		stmt.setInt(1, id);
-
-		stmt.executeUpdate();
-
-		stmt.close();
+		}
 
 	}
 
