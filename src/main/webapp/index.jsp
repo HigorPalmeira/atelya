@@ -10,21 +10,13 @@
 
 	<h1>Atelya</h1>
 	
-	<a href="${pageContext.request.contextPath}/CorController">Cor</a>
+	<nav>
 	
-	<form action="./InserirCor" method="POST">
-		
-		<input type="hidden" name="action" value="add">
-		
-		<label>Nome:</label>
-		<input type="text" name="nome" required>
-		
-		<label>Descricao:</label>
-		<input type="text" name="descricao" required>
-		
-		<button type="submit">Cadastrar</button>
-		
-	</form>
+		<ul>
+			<li><a href="${pageContext.request.contextPath}/CaixaController">Caixa</a></li>
+			<li><a href="${pageContext.request.contextPath}/CorController">Cor</a></li>			
+		</ul>
+	</nav>
 
 </body>
 </html>

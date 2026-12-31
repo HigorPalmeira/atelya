@@ -140,7 +140,7 @@ public class CaixaController extends HttpServlet {
 		
 		List<Caixa> caixas = caixaDao.listarCaixas();
 		request.setAttribute("listaCaixas", caixas);
-		RequestDispatcher dispatcher = request.getRequestDispatcher("listaCaixas.jsp");
+		RequestDispatcher dispatcher = request.getRequestDispatcher("pages/caixas.jsp");
 		dispatcher.forward(request, response);
 		
 	}
