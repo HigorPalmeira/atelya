@@ -26,6 +26,16 @@ public class Material {
 		this.unidadeMedida = unidadeMedida;
 		this.valor = valor;
 	}
+	
+	public Material(Integer id, String nome,
+			String descricao, Integer quantidade, String unidadeMedida, BigDecimal valor) {
+		this.id = id;
+		this.nome = nome;
+		this.descricao = descricao;
+		this.quantidade = quantidade;
+		this.unidadeMedida = unidadeMedida;
+		this.valor = valor;
+	}
 
 	public Material(TipoMaterial tipoMaterial, Cor cor, String nome, String descricao,
 			Integer quantidade, String unidadeMedida, BigDecimal valor) {
