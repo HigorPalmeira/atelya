@@ -1,5 +1,6 @@
 package br.com.atelya.dao;
 
+import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -43,7 +44,7 @@ public class MaterialDAO {
 
 		List<Material> materiais = new ArrayList<>();
 
-		String dql = "select * from vw_select_material";
+		String dql = "select * from vw_material";
 
 		try (PreparedStatement stmt = connection.prepareStatement(dql);
 				ResultSet rset = stmt.executeQuery();) {
@@ -51,13 +52,13 @@ public class MaterialDAO {
 			while(rset.next()) {
 	
 				Cor cor = new Cor(
-						rset.getInt("id_cor_material"),
-						rset.getString("nome_cor_material")
+						rset.getInt("id_cor"),
+						rset.getString("nome_cor")
 						);
 	
 				TipoMaterial tipoMaterial = new TipoMaterial(
-						rset.getInt("id_tipomaterial_material"),
-						rset.getString("nome_tipomaterial_material")
+						rset.getInt("id_tipomaterial"),
+						rset.getString("nome_tipomaterial")
 						);
 	
 				Material material = new Material(
@@ -79,6 +80,51 @@ public class MaterialDAO {
 
 		return materiais;
 
+	}
+	
+	public Material buscarMaterialPorId(Integer id) throws SQLException {
+		
+		Material material = null;
+		
+		String dql = "select * from vw_material where id_material = ?";
+		
+		try (PreparedStatement stmt = connection.prepareStatement(dql)) {
+			
+			stmt.setInt(1, id);
+			
+			try (ResultSet rset = stmt.executeQuery()) {
+				
+				if (rset.next()) {
+					
+					Cor cor = new Cor(
+							rset.getInt("id_cor"),
+							rset.getString("nome_cor")
+							);
+		
+					TipoMaterial tipoMaterial = new TipoMaterial(
+							rset.getInt("id_tipomaterial"),
+							rset.getString("nome_tipomaterial")
+							);
+		
+					material = new Material(
+							rset.getInt("id_material"),
+							tipoMaterial,
+							cor,
+							rset.getString("nome_material"),
+							rset.getString("descricao_material"),
+							rset.getInt("quantidade_material"),
+							rset.getString("unidade_medida_material"),
+							rset.getBigDecimal("valor_material")
+							);
+					
+				}
+				
+			}
+			
+		}
+		
+		return material;
+		
 	}
 
 	public void atualizarMaterial(Material material) throws SQLException {
@@ -104,13 +150,13 @@ public class MaterialDAO {
 
 	public void excluirMaterial(Integer id) throws SQLException {
 
-		String dml = "delete from material where id_material = ?";
+		String dml = "{call sp_excluir_material(?)}";
 
-		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+		try (CallableStatement stmt = connection.prepareCall(dml)) {
 
 			stmt.setInt(1, id);
 	
-			stmt.executeUpdate();
+			stmt.execute();
 
 		}
 
