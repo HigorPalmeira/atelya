@@ -1,5 +1,6 @@
 package br.com.atelya.dao;
 
+import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -60,6 +61,37 @@ public class UsuarioDAO {
 		return usuarios;
 
 	}
+	
+	public Usuario buscarUsuarioPorId(Integer id) throws SQLException {
+		
+		Usuario usuario = null;
+		
+		String dql = "select * from vw_usuario where id_usuario = ?";
+		
+		try (PreparedStatement stmt = connection.prepareStatement(dql)) {
+			
+			stmt.setInt(1, id);
+			
+			try (ResultSet rset = stmt.executeQuery()) {
+				
+				if (rset.next()) {
+					
+					usuario = new Usuario(
+							rset.getInt("id_usuario"),
+							rset.getString("nome_usuario"),
+							rset.getString("email_usuario"),
+							rset.getString("papel_usuario")
+							);
+					
+				}
+				
+			}
+			
+		}
+		
+		return usuario;
+		
+	}
 
 	public void atualizarUsuario(Usuario usuario) throws SQLException {
 
@@ -81,13 +113,13 @@ public class UsuarioDAO {
 
 	public void excluirUsuario(Integer id) throws SQLException {
 
-		String dml = "delete from usuario where id_usuario = ?";
+		String dml = "{call sp_excluir_usuario(?)}";
 
-		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+		try (CallableStatement stmt = connection.prepareCall(dml)) {
 
 			stmt.setInt(1, id);
 	
-			stmt.executeUpdate();
+			stmt.execute();
 
 		}
 
