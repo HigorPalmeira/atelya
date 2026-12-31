@@ -1,5 +1,6 @@
 package br.com.atelya.dao;
 
+import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -38,7 +39,7 @@ public class PecaImagemDAO {
 
 		List<PecaImagem> pecasImagem = new ArrayList<>();
 
-		String dql = "select * from vw_select_pecaimagem";
+		String dql = "select * from vw_pecaimagem";
 
 		try (PreparedStatement stmt = connection.prepareStatement(dql);
 				ResultSet rset = stmt.executeQuery();) {
@@ -46,9 +47,9 @@ public class PecaImagemDAO {
 			while(rset.next()) {
 	
 				Peca peca = new Peca(
-						rset.getInt("id_peca_pecaimagem"),
-						rset.getString("nome_peca_pecaimagem"),
-						rset.getString("descricao_peca_pecaimagem")
+						rset.getInt("id_peca"),
+						rset.getString("nome_peca"),
+						rset.getString("descricao_peca")
 						);
 	
 				PecaImagem pecaImagem = new PecaImagem(
@@ -66,6 +67,43 @@ public class PecaImagemDAO {
 
 		return pecasImagem;
 
+	}
+	
+	public PecaImagem buscarPecaImagemPorId(Integer id) throws SQLException {
+		
+		PecaImagem pecaImagem = null;
+		
+		String dql = "select * from vw_pecaimagem where id_pecaimagem = ?";
+		
+		try (PreparedStatement stmt = connection.prepareStatement(dql)) {
+			
+			stmt.setInt(1, id);
+			
+			try (ResultSet rset = stmt.executeQuery()) {
+				
+				if (rset.next()) {
+					
+					Peca peca = new Peca(
+							rset.getInt("id_peca"),
+							rset.getString("nome_peca"),
+							rset.getString("descricao_peca")
+							);
+		
+					pecaImagem = new PecaImagem(
+							rset.getInt("id_pecaimagem"),
+							peca,
+							rset.getString("url_pecaimagem"),
+							rset.getString("tipo_imagem_pecaimagem")
+							);
+					
+				}
+				
+			}
+			
+		}
+		
+		return pecaImagem;
+		
 	}
 
 	public void atualizarPecaImagem(PecaImagem pecaImagem) throws SQLException {
@@ -87,13 +125,13 @@ public class PecaImagemDAO {
 
 	public void excluirPecaImagem(Integer id) throws SQLException {
 
-		String dml = "delete from peca_imagem where id_pecaimagem = ?";
+		String dml = "{call sp_excluir_pecaimagem(?)}";
 
-		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+		try (CallableStatement stmt = connection.prepareCall(dml)) {
 	
 			stmt.setInt(1, id);
 	
-			stmt.executeUpdate();
+			stmt.execute();
 
 		}
 
