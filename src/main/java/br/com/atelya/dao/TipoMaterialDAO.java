@@ -1,5 +1,6 @@
 package br.com.atelya.dao;
 
+import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -35,7 +36,7 @@ public class TipoMaterialDAO {
 
 		List<TipoMaterial> tiposMaterial = new ArrayList<>();
 
-		String dql = "select * from tipo_material";
+		String dql = "select * from vw_tipomaterial";
 
 		try (PreparedStatement stmt = connection.prepareStatement(dql);
 				ResultSet rset = stmt.executeQuery();) {
@@ -53,6 +54,35 @@ public class TipoMaterialDAO {
 		}
 
 		return tiposMaterial;
+
+	}
+	
+	public TipoMaterial buscarTipoMaterialPorId(Integer id) throws SQLException {
+
+		TipoMaterial tipoMaterial = null;
+
+		String dql = "select * from vw_tipomaterial where id_tipomaterial = ?";
+
+		try (PreparedStatement stmt = connection.prepareStatement(dql)) {
+
+			stmt.setInt(1, id);
+			
+			try (ResultSet rset = stmt.executeQuery()) {
+				
+				if(rset.next()) {
+					
+					tipoMaterial = new TipoMaterial(
+							rset.getInt("id_tipomaterial"),
+							rset.getString("nome_tipomaterial")
+							);
+					
+				}
+
+			}
+
+		}
+
+		return tipoMaterial;
 
 	}
 
@@ -73,13 +103,13 @@ public class TipoMaterialDAO {
 
 	public void excluirTipoMaterial(Integer id) throws SQLException {
 
-		String dml = "delete from tipo_material where id_tipomaterial = ?";
+		String dml = "{call sp_excluir_tipomaterial(?)}";
 
-		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+		try (CallableStatement stmt = connection.prepareCall(dml)) {
 
 			stmt.setInt(1, id);
 	
-			stmt.executeUpdate();
+			stmt.execute();
 
 		}
 
