@@ -1,5 +1,6 @@
 package br.com.atelya.dao;
 
+import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -22,7 +23,7 @@ public class ProducaoDAO {
 
 	public void addProducao(Producao producao) throws SQLException {
 
-		String dml = "insert into (peca, usuario, tempo_gasto_producao, peso_final_producao, data_producao, status_producao, tamanho_producao) values (?, ?, ?, ?, ?, ?, ?)";
+		String dml = "insert into producao (peca, usuario, tempo_gasto_producao, peso_final_producao, data_producao, status_producao, tamanho_producao) values (?, ?, ?, ?, ?, ?, ?)";
 
 		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
 	
@@ -44,7 +45,7 @@ public class ProducaoDAO {
 
 		List<Producao> producoes = new ArrayList<>();
 
-		String dql = "select * from vw_select_producao";
+		String dql = "select * from vw_producao";
 
 		try (PreparedStatement stmt = connection.prepareStatement(dql);
 				ResultSet rset = stmt.executeQuery();) {
@@ -52,19 +53,23 @@ public class ProducaoDAO {
 			while(rset.next()) {
 	
 				Peca peca = new Peca(
-						rset.getInt("id_peca_producao"),
-						rset.getString("nome_peca_producao"),
-						rset.getString("descricao_peca_producao")
+						rset.getInt("id_peca"),
+						rset.getString("nome_peca"),
+						rset.getString("descricao_peca")
 						);
 	
-				Usuario usuario = new Usuario(
-						rset.getInt("id_usuario_producao"),
-						rset.getString("nome_usuario_producao"),
-						rset.getString("email_usuario_producao"),
-						null,
-						rset.getString("papel_usuario_producao")
-						);
-	
+				Usuario usuario = null;
+				Integer idUsuario = rset.getInt("id_usuario");
+				if (idUsuario != -1) {
+					usuario = new Usuario(
+							idUsuario,
+							rset.getString("nome_usuario"),
+							rset.getString("email_usuario"),
+							null,
+							rset.getString("papel_usuario")
+							);
+				}
+				
 				Producao producao = new Producao(
 						rset.getInt("id_producao"),
 						peca,
@@ -84,6 +89,59 @@ public class ProducaoDAO {
 
 		return producoes;
 
+	}
+	
+	public Producao buscarProducaoPorId(Integer id) throws SQLException {
+		
+		Producao producao = null;
+		
+		String dql = "select * from vw_producao where id_producao = ?";
+		
+		try (PreparedStatement stmt = connection.prepareStatement(dql)) {
+			
+			stmt.setInt(1, id);
+			
+			try (ResultSet rset = stmt.executeQuery()) {
+				
+				if (rset.next()) {
+					
+					Peca peca = new Peca(
+							rset.getInt("id_peca"),
+							rset.getString("nome_peca"),
+							rset.getString("descricao_peca")
+							);
+		
+					Usuario usuario = null;
+					Integer idUsuario = rset.getInt("id_usuario");
+					if (idUsuario != -1) {
+						usuario = new Usuario(
+								idUsuario,
+								rset.getString("nome_usuario"),
+								rset.getString("email_usuario"),
+								null,
+								rset.getString("papel_usuario")
+								);
+					}
+					
+					producao = new Producao(
+							rset.getInt("id_producao"),
+							peca,
+							usuario,
+							rset.getInt("tempo_gasto_producao"),
+							rset.getBigDecimal("peso_final_producao"),
+							rset.getDate("data_producao"),
+							StatusProducao.valueOf(rset.getString("status_producao")),
+							rset.getString("tamanho_producao")
+							);
+					
+				}
+				
+			}
+			
+		}
+		
+		return producao;
+		
 	}
 
 	public void atualizarProducao(Producao producao) throws SQLException {
@@ -109,13 +167,13 @@ public class ProducaoDAO {
 
 	public void excluirProducao(Integer id) throws SQLException {
 
-		String dml = "delete from producao where id_producao = ?";
+		String dml = "{call sp_excluir_producao(?)}";
 
-		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+		try (CallableStatement stmt = connection.prepareCall(dml)) {
 
 			stmt.setInt(1, id);
 	
-			stmt.executeUpdate();
+			stmt.execute();
 
 		}
 
