@@ -1,5 +1,6 @@
 package br.com.atelya.dao;
 
+import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -8,11 +9,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import br.com.atelya.model.Compra;
-import br.com.atelya.model.Cor;
 import br.com.atelya.model.Material;
 import br.com.atelya.model.MaterialCompra;
-import br.com.atelya.model.TipoMaterial;
-import br.com.atelya.model.Usuario;
 
 public class MaterialCompraDAO {
 
@@ -43,27 +41,15 @@ public class MaterialCompraDAO {
 
 		List<MaterialCompra> materiaisCompra = new ArrayList<>();
 
-		String dql = "select * from vw_select_materialcompra";
+		String dql = "select * from vw_materialcompra";
 
 		try (PreparedStatement stmt = connection.prepareStatement(dql);
 				ResultSet rset = stmt.executeQuery();) {
 
 			while(rset.next()) {
 	
-				Cor corMaterial = new Cor(
-						rset.getInt("id_cor_material"),
-						rset.getString("nome_cor_material")
-						);
-	
-				TipoMaterial tipoMaterial = new TipoMaterial(
-						rset.getInt("id_tipomaterial_material"),
-						rset.getString("nome_tipomaterial_material")
-						);
-	
 				Material material = new Material(
 						rset.getInt("id_material"),
-						tipoMaterial,
-						corMaterial,
 						rset.getString("nome_material"),
 						rset.getString("descricao_material"),
 						rset.getInt("quantidade_material"),
@@ -71,17 +57,8 @@ public class MaterialCompraDAO {
 						rset.getBigDecimal("valor_material")
 						);
 	
-				Usuario usuarioCompra = new Usuario(
-						rset.getInt("id_usuario_compra"),
-						rset.getString("nome_usuario_compra"),
-						rset.getString("email_usuario_compra"),
-						rset.getString("senha_usuario_compra"),
-						rset.getString("papel_usuario_compra")
-						);
-	
 				Compra compra = new Compra(
 						rset.getInt("id_compra"),
-						usuarioCompra,
 						rset.getDate("data_compra"),
 						rset.getBigDecimal("valor_compra")
 						);
@@ -101,6 +78,53 @@ public class MaterialCompraDAO {
 
 		return materiaisCompra;
 
+	}
+	
+	public MaterialCompra buscarMaterialCompraPorCompraEMaterial(Integer idCompra, Integer idMaterial) throws SQLException {
+		
+		MaterialCompra materialCompra = null;
+		
+		String dql = "select * from vw_materialcompra where id_compra = ? and id_material = ?";
+		
+		try (PreparedStatement stmt = connection.prepareStatement(dql)) {
+			
+			stmt.setInt(1, idCompra);
+			stmt.setInt(2, idMaterial);
+			
+			try (ResultSet rset = stmt.executeQuery()) {
+				
+				if (rset.next()) {
+					
+					Material material = new Material(
+							rset.getInt("id_material"),
+							rset.getString("nome_material"),
+							rset.getString("descricao_material"),
+							rset.getInt("quantidade_material"),
+							rset.getString("unidade_medida_material"),
+							rset.getBigDecimal("valor_material")
+							);
+		
+					Compra compra = new Compra(
+							rset.getInt("id_compra"),
+							rset.getDate("data_compra"),
+							rset.getBigDecimal("valor_compra")
+							);
+		
+					materialCompra = new MaterialCompra(
+							material,
+							compra,
+							rset.getBigDecimal("valor_unitario_materialcompra"),
+							rset.getInt("quantidade_materialcompra")
+							);
+					
+				}
+				
+			}
+			
+		}
+		
+		return materialCompra;
+		
 	}
 
 	public void atualizarMaterialCompra(MaterialCompra materialCompra) throws SQLException {
@@ -122,14 +146,14 @@ public class MaterialCompraDAO {
 
 	public void excluirMaterialCompra(Compra compra, Material material) throws SQLException {
 
-		String dml = "delete from material_compra where compra = ? and material = ?";
+		String dml = "{call sp_excluir_materialcompra(?, ?)}";
 
-		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+		try (CallableStatement stmt = connection.prepareCall(dml)) {
 
 			stmt.setInt(1, compra.getId());
 			stmt.setInt(2, material.getId());
 	
-			stmt.executeUpdate();
+			stmt.execute();
 
 		}
 
