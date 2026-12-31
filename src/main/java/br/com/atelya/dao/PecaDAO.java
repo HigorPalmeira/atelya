@@ -1,5 +1,6 @@
 package br.com.atelya.dao;
 
+import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -36,7 +37,7 @@ public class PecaDAO {
 
 		List<Peca> pecas = new ArrayList<>();
 
-		String dql = "select * from peca";
+		String dql = "select * from vw_peca";
 
 		try (PreparedStatement stmt = connection.prepareStatement(dql);
 				ResultSet rset = stmt.executeQuery();) {
@@ -57,6 +58,36 @@ public class PecaDAO {
 		return pecas;
 
 	}
+	
+	public Peca buscarPecaPorId(Integer id) throws SQLException {
+		
+		Peca peca = null;
+		
+		String dql = "select * from vw_peca where id_peca = ?";
+		
+		try (PreparedStatement stmt = connection.prepareStatement(dql)) {
+			
+			stmt.setInt(1, id);
+			
+			try (ResultSet rset = stmt.executeQuery()) {
+				
+				if (rset.next()) {
+					
+					peca = new Peca(
+							rset.getInt("id_peca"),
+							rset.getString("nome_peca"),
+							rset.getString("descricao_peca")
+							);
+					
+				}
+				
+			}
+			
+		}
+		
+		return peca;
+		
+	}
 
 	public void atualizarPeca(Peca peca) throws SQLException {
 
@@ -76,13 +107,13 @@ public class PecaDAO {
 
 	public void excluirPeca(Integer id) throws SQLException {
 
-		String dml = "delete from peca where id_peca = ?";
+		String dml = "{call sp_excluir_peca(?)}";
 
-		try (PreparedStatement stmt = connection.prepareStatement(dml)) {
+		try (CallableStatement stmt = connection.prepareCall(dml)) {
 	
 			stmt.setInt(1, id);
 	
-			stmt.executeUpdate();
+			stmt.execute();
 
 		}
 
